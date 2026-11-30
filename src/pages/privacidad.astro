@@ -1,23 +1,120 @@
 ---
-// Política de privacidad: pendiente de redactar.
-//
-// TODO(Roberto): redactar la política completa (RGPD y LOPDGDD). Debe incluir,
-// como mínimo:
-// - Responsable del tratamiento: los datos de `titular` en src/config/site.ts
-//   (falta el domicilio).
-// - Formulario de entidades: finalidad (responder a la consulta), base legal
-//   (consentimiento), plazo de conservación y derechos.
-// - Web3Forms como encargado del tratamiento del formulario de contacto
-//   (proveedor fuera de la UE: indicar las garantías de la transferencia).
-// - WhatsApp: qué pasa con los datos cuando el contacto se hace por ahí.
-// - Analítica: Cloudflare Web Analytics, sin cookies.
-// - Datos de la app (fincas, riego, lluvia, tanques): quién accede y dónde se
-//   guardan (servidores en la UE, según las preguntas frecuentes).
+// Política de privacidad de la web (RGPD y LOPDGDD).
+// TODO: que la revise alguien con conocimientos legales antes de publicar.
 import Legal from '../layouts/Legal.astro';
+import { titular, telefono } from '../config/site';
 ---
 
-<Legal title="Política de privacidad" description="Política de privacidad de Fincasv2." actualizado="[FECHA]">
-  <p class="font-mono text-[13px] text-liquen">
-    [PENDIENTE DE REDACTAR · debe mencionar a Web3Forms como encargado del tratamiento]
+<Legal
+  title="Política de privacidad"
+  description="Cómo se tratan los datos personales en la web de Fincasv2."
+  actualizado="30 de noviembre de 2026"
+>
+  <p>
+    Esta política explica qué datos personales se recogen en esta web, para qué se usan y qué derechos tiene cada
+    persona sobre ellos, conforme al Reglamento General de Protección de Datos (RGPD) y a la Ley Orgánica 3/2018 de
+    Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD).
   </p>
+
+  <h2>Responsable del tratamiento</h2>
+  <dl>
+    <dt>Responsable</dt>
+    <dd>{titular.nombre}</dd>
+    <dt>NIF</dt>
+    <dd>{titular.nif}</dd>
+    <dt>Domicilio</dt>
+    <dd>{titular.domicilio}</dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${titular.email}`}>{titular.email}</a></dd>
+  </dl>
+
+  <h2>Qué datos se tratan y para qué</h2>
+
+  <p><strong>Formulario de entidades.</strong></p>
+  <ul>
+    <li>Datos: nombre, entidad, cargo, email, teléfono, interés y mensaje.</li>
+    <li>Finalidad: responder a la consulta y, si procede, mantener la conversación sobre la colaboración.</li>
+    <li>Base legal: el consentimiento, que se da al marcar la casilla antes de enviar (art. 6.1.a RGPD).</li>
+  </ul>
+
+  <p><strong>Contacto y contratación por WhatsApp.</strong></p>
+  <ul>
+    <li>Datos: el número de teléfono, el nombre de perfil y lo que se escriba en la conversación con el {telefono}.</li>
+    <li>Finalidad: atender la consulta o gestionar la contratación de un plan.</li>
+    <li>
+      Base legal: la aplicación de medidas precontractuales a petición de la persona interesada y, en su caso, la
+      ejecución del contrato (art. 6.1.b RGPD).
+    </li>
+  </ul>
+
+  <p><strong>Medición de visitas.</strong></p>
+  <ul>
+    <li>
+      Se usa Cloudflare Web Analytics, que cuenta las visitas de forma agregada, sin cookies y sin identificar a
+      ninguna persona.
+    </li>
+    <li>Finalidad: saber cuántas visitas recibe la web y qué páginas se consultan, para mejorarla.</li>
+    <li>Base legal: el interés legítimo en conocer el uso de la web (art. 6.1.f RGPD).</li>
+  </ul>
+
+  <p>
+    No se toman decisiones automatizadas ni se elaboran perfiles con estos datos. Los datos no se venden ni se ceden
+    a terceros con fines comerciales.
+  </p>
+
+  <h2>Cuánto tiempo se conservan</h2>
+  <p>
+    Los datos del formulario y de las conversaciones se conservan el tiempo necesario para atender la consulta y,
+    después, durante [CONFIRMAR PLAZO]. Si se llega a contratar, se conservarán mientras dure la relación y durante
+    los plazos que exija la ley.
+  </p>
+
+  <h2>Quién más trata los datos</h2>
+  <p>Para prestar el servicio intervienen estos proveedores:</p>
+  <ul>
+    <li>
+      <strong>Web3Forms</strong>, como encargado del tratamiento: recibe los datos del formulario de entidades y los
+      hace llegar por email al responsable. [CONFIRMAR ubicación de Web3Forms y garantías de la transferencia, p. ej.
+      cláusulas contractuales tipo].
+    </li>
+    <li>
+      <strong>WhatsApp</strong> (Meta): la conversación se trata también conforme a la política de privacidad de
+      WhatsApp, que puede implicar transferencias fuera de la Unión Europea.
+    </li>
+    <li>
+      <strong>Cloudflare</strong>, como encargado del tratamiento: aloja la web y presta la medición de visitas sin
+      cookies.
+    </li>
+  </ul>
+
+  <h2>Dónde se guardan los datos</h2>
+  <p>
+    Los datos de la aplicación Fincasv2 se guardan en la Unión Europea: el servidor está en Frankfurt (Alemania) y la
+    base de datos en París (Francia).
+  </p>
+
+  <h2>Tus derechos</h2>
+  <p>Cualquier persona cuyos datos se traten puede ejercer estos derechos:</p>
+  <ul>
+    <li>Acceso: saber qué datos suyos se tratan.</li>
+    <li>Rectificación: corregir los que sean inexactos.</li>
+    <li>Supresión: pedir que se borren.</li>
+    <li>Oposición y limitación del tratamiento.</li>
+    <li>Portabilidad: recibir sus datos en un formato de uso común.</li>
+    <li>Retirar el consentimiento en cualquier momento, sin que afecte a lo tratado antes.</li>
+  </ul>
+  <p>
+    Para ejercerlos, basta con escribir a <a href={`mailto:${titular.email}`}>{titular.email}</a> indicando el
+    derecho que se quiere ejercer. Se responderá en el plazo de un mes.
+  </p>
+  <p>
+    Si se considera que los datos no se han tratado correctamente, se puede presentar una reclamación ante la Agencia
+    Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener">www.aepd.es</a>).
+  </p>
+
+  <h2>Menores de edad</h2>
+  <p>Esta web no está dirigida a menores de 14 años y no se recogen datos suyos de forma consciente.</p>
+
+  <h2>Cookies</h2>
+  <p>Esta web no instala cookies. Más información en la <a href="/cookies">política de cookies</a>.</p>
 </Legal>
