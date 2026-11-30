@@ -4,6 +4,8 @@
 // invertida sobre hueso. Formulario HTML puro hacia Web3Forms, sin JS.
 // En esta sección no se usa brote: sobre hueso no llega al contraste.
 
+import { titular } from '../config/site';
+
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '[WEB3FORMS_KEY]';
 const redirect = new URL('/gracias', Astro.site).href;
 
@@ -117,7 +119,7 @@ const etiqueta = 'block text-[14px] font-medium text-suelo';
           </button>
 
           <p class="mt-6 max-w-[64ch] text-[13px] leading-relaxed text-pizarra">
-            <strong class="font-medium text-suelo">Protección de datos.</strong> Responsable: [NOMBRE]. Finalidad:
+            <strong class="font-medium text-suelo">Protección de datos.</strong> Responsable: {titular.nombre}. Finalidad:
             responder a su consulta. Destinatarios: Web3Forms, como encargado del tratamiento, para hacer llegar el
             mensaje. Derechos: acceso, rectificación, supresión y otros, como se explica en la{' '}
             <a href="/privacidad" class="underline underline-offset-2">política de privacidad</a>.

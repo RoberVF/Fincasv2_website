@@ -8,6 +8,14 @@ export const site = {
   locale: 'es_ES',
 } as const;
 
+// Titular de la web (LSSI-CE, art. 10) y responsable del tratamiento (RGPD).
+export const titular = {
+  nombre: 'Roberto Morales Fumero',
+  nif: '[NIF]',
+  email: 'robertomoralesfumero@gmail.com',
+  domicilio: '[DOMICILIO]', // TODO(Roberto): obligatorio en el aviso legal.
+} as const;
+
 // TODO(Roberto): URL real de la app y rutas de demo y registro.
 const APP_URL = 'https://app.fincasv2.es';
 
@@ -18,6 +26,8 @@ export const links = {
 
 // WhatsApp de contratación (formato internacional, sin «+» ni espacios).
 export const whatsapp = '34618674030';
+/** El mismo número, para mostrarlo. */
+export const telefono = '+34 618 67 40 30';
 
 /** Enlace wa.me con un mensaje ya escrito. */
 export const enlaceWhatsapp = (mensaje: string) =>
