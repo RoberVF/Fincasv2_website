@@ -1,6 +1,6 @@
 # Fincasv2 · Web
 
-Web comercial de [Fincasv2](https://dominio.invalid), un SaaS de gestión agrícola para pequeños y medianos agricultores: registro de fincas, riego, lluvia y depósitos de agua.
+Web comercial de [Fincasv2](https://fincasv2.com), un SaaS de gestión agrícola para pequeños y medianos agricultores: registro de fincas, riego, lluvia y depósitos de agua.
 
 Este repositorio contiene solo la landing. La aplicación (Laravel + Filament) vive en otro repositorio y no comparte código con este: la web se limita a enlazar a ella.
 

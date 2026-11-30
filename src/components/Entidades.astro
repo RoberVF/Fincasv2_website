@@ -7,7 +7,7 @@
 import { titular } from '../config/site';
 
 const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '[WEB3FORMS_KEY]';
-const redirect = new URL('/gracias', Astro.site).href;
+const redirect = new URL('/gracias/', Astro.site).href; // con barra final, como la canónica
 
 const vias = [
   {

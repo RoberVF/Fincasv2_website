@@ -13,11 +13,7 @@ const fontsource = (pkg, file) => `./node_modules/@fontsource-variable/${pkg}/fi
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO(Roberto): dominio real. «https://[DOMINIO]» no es una URL válida
-  // (los corchetes se reservan para IPv6) y rompe el build; el TLD .invalid
-  // está reservado (RFC 2606) y nunca existirá, así que no puede publicarse
-  // por error sin que se note.
-  site: 'https://dominio.invalid',
+  site: 'https://fincasv2.com',
   integrations: [
     react(),
     // /gracias lleva noindex: fuera del sitemap.

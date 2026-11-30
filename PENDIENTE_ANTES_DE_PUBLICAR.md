@@ -7,18 +7,16 @@ Para comprobar que no queda ningún marcador visible en la web compilada:
 ```sh
 npm run build
 grep -rhoE "\[[A-ZÁÉÍÓÚÑ][^]<\"]{2,}\]" dist --include=*.html | sort -u
-grep -r "dominio.invalid" dist
 ```
 
 ## Datos del titular y dominio
 
-- [ ] **Dominio.** `astro.config.mjs` usa `https://dominio.invalid` (se dejó así porque `https://[DOMINIO]` no es una URL válida y rompe el build). De ahí salen el canonical, el sitemap, `robots.txt`, `og:image`, el schema JSON-LD y la redirección del formulario a `/gracias`.
 - [ ] **`[NIF]`** y **`[DOMICILIO]`**, en `src/config/site.ts`. Se resolverán al darse de alta. Aparecen en el aviso legal y en la política de privacidad; el domicilio es obligatorio según la LSSI.
 - [ ] **URL de la app y de la demo**, en `src/config/site.ts` (ahora `https://app.fincasv2.es/demo`, provisional). La usan los botones «Probar la demo» del hero, la cabecera, el menú móvil y Precio.
 
 ## Formulario y servicios
 
-- [ ] **`[WEB3FORMS_KEY]`.** Crear `.env` con `PUBLIC_WEB3FORMS_KEY=…` (ver `.env.example`), o definir la variable en Cloudflare Pages, y enviar un formulario de prueba de principio a fin.
+- [ ] **`[WEB3FORMS_KEY]`.** Crear `.env` con `PUBLIC_WEB3FORMS_KEY=…` (ver `.env.example`), o definirla como variable de build del Worker de Cloudflare (se inserta al compilar), y enviar un formulario de prueba de principio a fin.
 - [ ] **Cloudflare Web Analytics.** Activarlo al desplegar. La página de cookies y la política de privacidad ya dicen que se usa; comprobar después que no instala cookies.
 
 ## Precios y planes
@@ -47,5 +45,6 @@ grep -r "dominio.invalid" dist
 
 ## Comprobación final
 
+- [ ] **Indexación.** El día del lanzamiento, poner `indexable: true` en `src/config/site.ts`. Mientras sea `false`, todas las páginas llevan `noindex` (robots.txt no bloquea nada, a propósito: Google tiene que poder rastrear para ver el `noindex`). Con `noindex`, la categoría SEO de Lighthouse baja; es lo esperado.
 - [ ] Volver a pasar Lighthouse en móvil sobre la web desplegada (objetivo: 95 o más en las cuatro categorías, LCP < 2,5 s, CLS ≈ 0). En local (CSS dentro del HTML, Fraunces fijada en peso 400, imágenes integradas): rendimiento 99, el resto 100, LCP 2,1 s y CLS 0.
 - [ ] Probar el enlace compartido por WhatsApp para ver la imagen Open Graph (`public/og.png`; se regenera con `python scripts/og/render.py`).

@@ -23,7 +23,7 @@ Una vez contratada la app, el cliente ya no vuelve a la web: entra directamente 
 ## Stack y despliegue
 
 - Astro (salida estática) + React solo en las islas que lo necesiten + Tailwind.
-- Despliegue en Cloudflare Pages: sin backend, sin SSR y ningún archivo de más de 25 MB.
+- Despliegue en un Worker de Cloudflare con archivos estáticos (fincasv2.com): sin backend, sin SSR y ningún archivo de más de 25 MB.
 - Formulario de contacto con Web3Forms (servicio externo, sin servidor propio): HTML puro que envía a `https://api.web3forms.com/submit`. La clave pública va en `PUBLIC_WEB3FORMS_KEY` (ver `.env.example`). Web3Forms es encargado del tratamiento y debe aparecer en la política de privacidad.
 - Analítica: Cloudflare Web Analytics, sin cookies y sin banner.
 
@@ -93,7 +93,8 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 
 ## Pendiente de Roberto
 
-- TODO: dominio (por ejemplo, fincasv2.es) y URL de la app (por ejemplo, app.fincasv2.es), con las rutas de registro y de demo.
+- Dominio: fincasv2.com (Worker de Cloudflare con archivos estáticos).
+- TODO: URL de la app (por ejemplo, app.fincasv2.com), con las rutas de registro y de demo.
 - TODO: capturas de la app sacadas desde la cuenta demo, nunca con datos reales de la familia.
 - TODO: fotos o vídeos reales de la finca hechos con el móvil, si es posible. Valen más que cualquier imagen de stock.
 - TODO: confirmar los precios provisionales de `src/data/planes.ts`, email de contacto y datos para el aviso legal.
