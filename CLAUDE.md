@@ -6,7 +6,7 @@ Las líneas con `TODO` las tiene que completar Roberto. Mientras falten, usa mar
 
 ## Producto
 
-- Fincasv2 sirve para llevar el control de una explotación agrícola: registro de fincas, riego, lluvia y depósitos de agua.
+- Fincasv2 sirve para llevar el control de una explotación agrícola: registro de fincas, riego, lluvia y tanques de agua.
 - Pensada para el pequeño y mediano agricultor, empezando por Canarias.
 - Pago anual. Se puede probar con una cuenta demo que ya trae datos de ejemplo. No hay plan gratuito con funciones recortadas.
 - Próximamente: módulos IoT modulares y plug and play (sensores). Preséntalo como hoja de ruta, nunca como algo que ya está disponible.
@@ -68,7 +68,7 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 
 1. **Hero**: una frase clara sobre qué resuelve, con la app en movimiento (capturas reales o surcos que se transforman en datos). CTA principal "Probar la demo" y secundario "Ver precios".
 2. **Origen**: la finca de Vilaflor, 2018, papas y uva. Breve, honesto y con fotos reales si las hay.
-3. **Qué hace**: fincas, riego, lluvia y depósitos, cada uno con un momento real de la interfaz y no con un icono. Por ejemplo, un depósito que se llena al hacer scroll o un pluviómetro que acumula lluvia.
+3. **Qué hace**: fincas, riego, lluvia y tanques, cada uno con un momento real de la interfaz y no con un icono. Por ejemplo, un tanque que se llena al hacer scroll o un pluviómetro que acumula lluvia.
 4. **Hoja de ruta**: los módulos IoT, presentados como lo que viene.
 5. **Para entidades**: un bloque dirigido a empresas y cooperativas que quieran apoyar el proyecto, con formulario de contacto.
 6. **Precio**: un solo plan anual y la demo. TODO: precio.
@@ -78,7 +78,7 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 ## Textos
 
 - Español de España con tuteo. En Canarias el plural es "ustedes": nunca uses "vosotros".
-- Lenguaje de agricultor, no de startup: "riego", "depósitos", "la finca", sin anglicismos innecesarios.
+- Lenguaje de agricultor, no de startup: "riego", "tanques" (nunca "depósitos": es la palabra canaria sin ser informal), "la finca", sin anglicismos innecesarios.
 - Frases cortas y concretas, sin superlativos vacíos.
 
 ## Rendimiento (no negociable)

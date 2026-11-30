@@ -2,10 +2,10 @@
 // Momentos animados de «Qué hace». Decorativos: sin cifras ni datos.
 // Se animan con el scroll (CSS scroll-driven animations), solo con
 // transform y opacidad. Sin soporte o con reduced-motion se ve el estado
-// final: parcelas dibujadas, suelo regado, lluvia acumulada, depósito lleno.
+// final: parcelas dibujadas, suelo regado, lluvia acumulada, tanque lleno.
 
 interface Props {
-  tipo: 'fincas' | 'riego' | 'lluvia' | 'depositos';
+  tipo: 'fincas' | 'riego' | 'lluvia' | 'tanques';
 }
 
 const { tipo } = Astro.props;
@@ -99,14 +99,14 @@ const dias = Array.from({ length: 30 }, (_, i) => {
   }
 
   {
-    tipo === 'depositos' && (
+    tipo === 'tanques' && (
       <svg viewBox="0 0 400 260" class="block h-auto w-full">
         <defs>
-          <clipPath id="interior-deposito">
+          <clipPath id="interior-tanque">
             <rect x="122" y="34" width="156" height="194" rx="10" />
           </clipPath>
         </defs>
-        <g clip-path="url(#interior-deposito)">
+        <g clip-path="url(#interior-tanque)">
           <g class="a agua" style="--s:18%;--e:56%">
             <rect x="110" y="70" width="180" height="200" fill="#0d3b2c" />
             <path d="M110 70C140 64 160 76 200 70S260 64 290 70" fill="none" stroke="#10b981" stroke-width="2" />

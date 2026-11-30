@@ -2,9 +2,9 @@
 
 export const site = {
   name: 'Fincasv2',
-  title: 'Fincasv2 · Gestión de fincas, riego, lluvia y depósitos',
+  title: 'Fincasv2 · Gestión de fincas, riego, lluvia y tanques',
   description:
-    'Lleva el registro de tus fincas, el riego, la lluvia y los depósitos de agua. Hecha en una finca de Tenerife, para el pequeño y mediano agricultor.',
+    'Lleva el registro de tus fincas, el riego, la lluvia y los tanques de agua. Hecha en una finca de Tenerife, para el pequeño y mediano agricultor.',
   locale: 'es_ES',
 } as const;
 
