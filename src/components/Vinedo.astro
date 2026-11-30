@@ -66,7 +66,7 @@ const respaldoVertical = await getImage({ src: vertical, width: 800, format: "we
 const escalaVertical = escalaSegura(vertical.width, VERTICAL_ANCHO_CSS);
 
 const alt =
-  "Hileras de viña en ladera en Vilaflor, vistas desde arriba, con vegetación en primer plano y un talud de tierra roja.";
+  "Huerta de papas.";
 
 // Surcos como los del hero (planos a la izquierda, cayendo a la derecha).
 const surcos = Array.from({ length: 6 }, (_, i) => {
@@ -118,7 +118,7 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
     </div>
 
     <p class="mx-auto max-w-[1440px] px-5 font-mono text-[11px] tracking-[0.08em] text-liquen uppercase sm:px-8 sm:text-[12px] lg:px-12">
-      Vilaflor <span class="text-brote">·</span> hileras de viña
+      Vilaflor <span class="text-brote">·</span> huerta de papas
     </p>
   </div>
 
@@ -144,13 +144,13 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
             </picture>
           </div>
           <figcaption class="mt-3 font-mono text-[12px] tracking-[0.08em] text-liquen uppercase">
-            Vilaflor <span class="text-brote">·</span> hileras de viña
+            Vilaflor <span class="text-brote">·</span> huerta de papas
           </figcaption>
         </figure>
 
         <div class="col-span-6 lg:col-span-5 lg:col-start-8">
           <p class="font-display text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[1.05] tracking-[-0.02em] text-hueso">
-            Cada hilera, un surco. <em class="italic">Cada surco, un dato.</em>
+            Finca a finca, <em class="italic">dato a dato.</em>
           </p>
           <svg class="mt-10 block h-16 w-full" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
             {surcos.map((s) => (
