@@ -9,9 +9,13 @@ import Precio from '../components/Precio.astro';
 import Preguntas from '../components/Preguntas.astro';
 import Entidades from '../components/Entidades.astro';
 import Footer from '../components/Footer.astro';
+import { softwareApplication } from '../data/schema';
+
+const schema = softwareApplication(new URL('/', Astro.site), new URL('/og.png', Astro.site));
 ---
 
 <Base>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Header />
   <main id="contenido">
     <Hero />

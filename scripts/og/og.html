@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Fincasv2 · imagen Open Graph</title>
+<!--
+  Imagen Open Graph de 1200×630 con la estética del hero.
+  No se publica: la renderiza scripts/og/render.py a public/og.png.
+  Las fuentes se cargan desde node_modules (Fontsource).
+-->
+<style>
+  @font-face {
+    font-family: "Fraunces";
+    src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    font-style: italic;
+    src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "Geist";
+    src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+  }
+
+  html, body { margin: 0; background: #0b0d0b; }
+  .og {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #0b0d0b;
+    color: #ece7dc;
+    font-family: "Geist", sans-serif;
+  }
+  .grano {
+    position: absolute; inset: 0; z-index: 5;
+    background: url("../../src/assets/grain.png");
+    background-size: 128px;
+    opacity: 0.05;
+  }
+  .campo {
+    position: absolute; left: 0; right: 0; top: 0; height: 64%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  }
+  .campo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .dato { position: absolute; inset: 0; width: 55%; overflow: hidden; background: #0b0d0b; }
+  .dato svg { width: 1200px; }
+  .barrido {
+    position: absolute; top: 0; bottom: 0; left: 55%; width: 1px;
+    background: linear-gradient(to bottom, transparent, #10b981 30%, #10b981 70%, transparent);
+    opacity: 0.6;
+  }
+  .barrido::before {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 120px;
+    background: linear-gradient(to left, rgb(16 185 129 / 0.12), transparent);
+  }
+  .marca {
+    position: absolute; z-index: 6; top: 52px; left: 64px;
+    display: flex; align-items: center; gap: 14px;
+    font-size: 28px; font-weight: 500; letter-spacing: -0.02em;
+  }
+  .marca img { height: 44px; }
+  .texto { position: absolute; z-index: 6; left: 64px; right: 64px; bottom: 60px; }
+  .lugar {
+    font-family: "Geist Mono", monospace; font-size: 17px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #9da39b; margin: 0 0 22px;
+  }
+  .lugar span { color: #10b981; }
+  h1 {
+    margin: 0; font-family: "Fraunces", serif; font-weight: 400; font-optical-sizing: auto;
+    font-size: 92px; line-height: 0.98; letter-spacing: -0.02em;
+  }
+  em { position: relative; display: inline-block; }
+  em svg { position: absolute; left: 0; bottom: -6px; width: 96%; height: 16px; }
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="campo">
+    <svg id="tierra" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="dato"><svg id="dato" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style="height:100%"></svg></div>
+    <span class="barrido"></span>
+  </div>
+
+  <div class="marca">
+    <img src="../../public/favicon.svg" alt="" />
+    Fincasv2
+  </div>
+
+  <div class="texto">
+    <p class="lugar">Vilaflor, Tenerife <span>·</span> desde 2018</p>
+    <h1>Lo que pasa en la finca,<br /><em>apuntado.<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M3 8.5C38 4 74 9.5 110 6.2S172 3.4 197 5" fill="none" stroke="#c4652f" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></em></h1>
+  </div>
+
+  <div class="grano"></div>
+</div>
+
+<script>
+  // Misma geometría que src/components/hero/field.ts (simplificada).
+  const W = 1600, N = 15, S = 30, NS = 'http://www.w3.org/2000/svg';
+  let seed = 2018;
+  const rand = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const surcos = Array.from({ length: N }, (_, i) => {
+    const t = i / (N - 1), base = 60 + 700 * t ** 1.6, drop = 30 + 330 * t, amp = 2 + 7 * t, ph = i * 1.7;
+    return { t, y: (x) => { const u = x / W; return base + drop * Math.max(u, 0) ** 2.2 + amp * Math.sin(u * 7 + ph); } };
+  });
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+
+  const tierra = document.getElementById('tierra');
+  surcos.forEach((f) => {
+    let d = ''; for (let x = -40; x <= W + 40; x += 40) d += (d ? 'L' : 'M') + x + ' ' + f.y(x).toFixed(1);
+    el('path', { d, fill: 'none', stroke: f.t > 0.5 ? '#5a3a26' : '#3a433b', 'stroke-opacity': 0.5 + 0.5 * f.t,
+      'stroke-width': 0.9 + 2.6 * f.t, 'vector-effect': 'non-scaling-stroke' }, tierra);
+  });
+
+  const dato = document.getElementById('dato');
+  const step = W / S;
+  surcos.forEach((f, i) => {
+    const hl = i === 9 || i === 12; // más bajos que en el hero: dejan libre la marca
+    const pts = Array.from({ length: S + 3 }, (_, k) => { const x = -step + k * step;
+      return [x, f.y(x) + (rand() - 0.5) * (4 + 26 * f.t)]; });
+    el('path', { d: 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), fill: 'none',
+      stroke: hl ? '#10b981' : '#9da39b', 'stroke-opacity': hl ? 0.95 : 0.12 + 0.3 * f.t,
+      'stroke-width': hl ? 2 : 0.8 + 0.8 * f.t, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, dato);
+    if (hl) pts.filter((_, k) => k % 2 === 0).forEach((p) =>
+      el('circle', { cx: p[0], cy: p[1], r: 5, fill: '#0b0d0b', stroke: '#10b981', 'stroke-width': 2.5 }, dato));
+  });
+  for (let k = 0; k < S; k++) { const v = rand(); if (v < 0.25) continue; const x = k * step + step / 2, h = 12 + v ** 2.4 * 120;
+    el('rect', { x: x - 5, y: surcos[12].y(x) - h, width: 10, height: h, rx: 1.5, fill: '#6ee7b7', 'fill-opacity': 0.16 }, dato); }
+</script>
+</body>
+</html>
