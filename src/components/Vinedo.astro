@@ -1,46 +1,72 @@
 ---
-// Banda de la viña entre «Origen» y «Qué hace».
-// La foto se funde con el fondo arriba y abajo; en el degradado inferior
-// la viña se convierte en los surcos del hero (mismo trazo y color): las
-// hileras reales son las líneas de la web.
-// Dirección de arte: recorte 3:1 en escritorio y 4:3 en móvil
-// (scripts/imagenes/fotos.mjs). Al hacer scroll la foto se acerca un poco
-// (scale, solo transform); con reduced-motion queda quieta.
+// La viña de Vilaflor, entre «Origen» y «Qué hace».
+//
+// - Móvil (< 768 px): banda a todo el ancho que se funde con el fondo; en
+//   el degradado inferior la viña se convierte en los surcos del hero.
+// - Escritorio: si el original tiene resolución suficiente
+//   (ANCHO_MINIMO_BANDA), la misma banda a todo el ancho. Si no, un bloque
+//   contenido con la foto en vertical a un lado y una frase al otro.
+//
+// La foto actual mide 1536 px de ancho: en escritorio va el bloque. Al
+// sustituirla por el original a resolución completa y regenerar con
+// `node scripts/imagenes/fotos.mjs`, la banda vuelve sola.
+//
+// El acercamiento con el scroll solo se aplica si no amplía la imagen por
+// encima de su resolución real en una pantalla 2x (escalaSegura).
 import { getImage } from "astro:assets";
-import escritorio from "../assets/fotos/web/vinedo-escritorio.jpg";
+import type { ImageMetadata } from "astro";
+import banda from "../assets/fotos/web/vinedo-banda.jpg";
 import movil from "../assets/fotos/web/vinedo-movil.jpg";
+import vertical from "../assets/fotos/web/vinedo-vertical.jpg";
+import medidas from "../assets/fotos/web/medidas.json";
+
+const ANCHO_MINIMO_BANDA = 3000; // px del original
+const bandaEnEscritorio = medidas["finca-desde-arriba.jpg"].width >= ANCHO_MINIMO_BANDA;
+
+const CALIDAD = 80;
+const DENSIDAD = 2; // se diseña para pantallas 2x
+const ESCALA_MAXIMA = 1.06;
+const VERTICAL_ANCHO_CSS = 600; // ancho máximo del bloque de escritorio
+
+/** Escala de acercamiento que no amplía la imagen por encima de su resolución. */
+function escalaSegura(anchoReal: number, anchoCssMaximo: number) {
+  const margen = anchoReal / (anchoCssMaximo * DENSIDAD);
+  const escala = Math.min(ESCALA_MAXIMA, margen);
+  return escala > 1.005 ? Number(escala.toFixed(3)) : 1;
+}
+
+async function fuentes(img: ImageMetadata, anchos: number[], sizes: string, media?: string) {
+  const validos = [...new Set([...anchos.filter((w) => w < img.width), img.width])];
+  return Promise.all(
+    (["avif", "webp"] as const).map(async (format) => {
+      const versiones = await Promise.all(validos.map((width) => getImage({ src: img, width, format, quality: CALIDAD })));
+      return {
+        media,
+        type: `image/${format}`,
+        srcset: versiones.map((v, i) => `${v.src} ${validos[i]}w`).join(", "),
+        sizes,
+        width: img.width,
+        height: img.height,
+      };
+    }),
+  );
+}
+
+// Banda: en móvil siempre; en escritorio solo con resolución suficiente.
+const fuentesBanda = [
+  ...(bandaEnEscritorio ? await fuentes(banda, [1440, 1920, 2560, 2880], "100vw", "(min-width: 768px)") : []),
+  ...(await fuentes(movil, [480, 800, 1170], "100vw")),
+];
+const respaldoBanda = await getImage({ src: movil, width: movil.width, format: "webp", quality: CALIDAD });
+const escalaBanda = bandaEnEscritorio ? escalaSegura(banda.width, 1920) : escalaSegura(movil.width, 767);
+
+// Bloque de escritorio con la foto vertical.
+const fuentesVertical = await fuentes(vertical, [800, 1200], `(min-width: 768px) min(${VERTICAL_ANCHO_CSS}px, 45vw)`);
+const respaldoVertical = await getImage({ src: vertical, width: 800, format: "webp", quality: CALIDAD });
+const escalaVertical = escalaSegura(vertical.width, VERTICAL_ANCHO_CSS);
 
 const alt =
   "Hileras de viña en ladera en Vilaflor, vistas desde arriba, con vegetación en primer plano y un talud de tierra roja.";
-
-// La foto original mide 1536 px de ancho y el recorte de escritorio 1206:
-// en pantallas grandes se amplía, así que esa versión va con más calidad.
-async function srcset(img: typeof escritorio, anchos: number[], format: "avif" | "webp", quality: number) {
-  const validos = anchos.filter((w) => w <= img.width);
-  const versiones = await Promise.all(validos.map((width) => getImage({ src: img, width, format, quality })));
-  return versiones.map((v, i) => `${v.src} ${validos[i]}w`).join(", ");
-}
-
-const fuentes = [
-  { media: "(min-width: 640px)", img: escritorio, anchos: [960, escritorio.width], sizes: "100vw", quality: 72 },
-  { media: undefined, img: movil, anchos: [480, movil.width], sizes: "100vw", quality: 55 },
-];
-
-const sources = (
-  await Promise.all(
-    fuentes.flatMap((f) =>
-      (["avif", "webp"] as const).map(async (format) => ({
-        media: f.media,
-        type: `image/${format}`,
-        srcset: await srcset(f.img, f.anchos, format, f.quality),
-        sizes: f.sizes,
-        width: f.img.width,
-        height: f.img.height,
-      })),
-    ),
-  )
-);
-const respaldo = await getImage({ src: movil, width: movil.width, format: "webp", quality: 55 });
 
 // Surcos como los del hero (planos a la izquierda, cayendo a la derecha).
 const surcos = Array.from({ length: 6 }, (_, i) => {
@@ -51,34 +77,34 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
 });
 ---
 
-<section class="vinedo relative overflow-hidden" aria-label="La viña de Vilaflor">
-  <div class="foto relative overflow-hidden h-[clamp(260px,72vw,340px)] sm:h-[clamp(300px,34vw,560px)]">
-    <picture>
-      {sources.map((s) => <source media={s.media} type={s.type} srcset={s.srcset} sizes={s.sizes} width={s.width} height={s.height} />)}
-      <img
-        src={respaldo.src}
-        alt={alt}
-        width={movil.width}
-        height={movil.height}
-        loading="lazy"
-        decoding="async"
-        fetchpriority="low"
-        class="acercar absolute inset-0 size-full object-cover"
-      />
-    </picture>
+<section class="vinedo relative" aria-label="La viña de Vilaflor">
+  <!-- Banda a todo el ancho (móvil; y escritorio cuando la foto lo permita) -->
+  <div class:list={["banda", !bandaEnEscritorio && "md:hidden"]}>
+    <div class="relative h-[clamp(260px,72vw,420px)] overflow-hidden md:h-[clamp(300px,34vw,560px)]">
+      <picture>
+        {fuentesBanda.map((s) => <source media={s.media} type={s.type} srcset={s.srcset} sizes={s.sizes} width={s.width} height={s.height} />)}
+        <img
+          src={respaldoBanda.src}
+          alt={alt}
+          width={movil.width}
+          height={movil.height}
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          class:list={["absolute inset-0 size-full object-cover", escalaBanda > 1 && "acercar"]}
+          style={`--escala:${escalaBanda}`}
+        />
+      </picture>
 
-    <!-- Fundido con el fondo arriba y abajo -->
-    <div class="fundido pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="fundido pointer-events-none absolute inset-0" aria-hidden="true"></div>
 
-    <!-- La viña se convierte en los surcos del hero -->
-    <svg
-      class="surcos pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full"
-      viewBox="0 0 1600 240"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      {
-        surcos.map((s) => (
+      <svg
+        class="surcos pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full"
+        viewBox="0 0 1600 240"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {surcos.map((s) => (
           <path
             d={s.d}
             fill="none"
@@ -87,15 +113,61 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
             stroke-width={0.9 + 2 * s.t}
             vector-effect="non-scaling-stroke"
           />
-        ))
-      }
-    </svg>
+        ))}
+      </svg>
+    </div>
 
+    <p class="mx-auto max-w-[1440px] px-5 font-mono text-[11px] tracking-[0.08em] text-liquen uppercase sm:px-8 sm:text-[12px] lg:px-12">
+      Vilaflor <span class="text-brote">·</span> hileras de viña
+    </p>
   </div>
 
-  <p class="mx-auto max-w-[1440px] px-5 font-mono text-[11px] tracking-[0.08em] text-liquen uppercase sm:px-8 sm:text-[12px] lg:px-12">
-    Vilaflor <span class="text-brote">·</span> hileras de viña
-  </p>
+  <!-- Escritorio mientras la foto no tenga resolución para la banda -->
+  {
+    !bandaEnEscritorio && (
+      <div class="bloque mx-auto hidden max-w-[1440px] grid-cols-12 items-center gap-x-8 px-8 py-16 md:grid lg:px-12 lg:py-24">
+        <figure class="col-span-6 lg:col-span-5">
+          <div class="overflow-hidden rounded-sm" style={`max-width:${VERTICAL_ANCHO_CSS}px`}>
+            <picture>
+              {fuentesVertical.map((s) => <source type={s.type} srcset={s.srcset} sizes={s.sizes} width={s.width} height={s.height} />)}
+              <img
+                src={respaldoVertical.src}
+                alt={alt}
+                width={vertical.width}
+                height={vertical.height}
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
+                class:list={["block aspect-[4/5] h-auto w-full object-cover", escalaVertical > 1 && "acercar"]}
+                style={`--escala:${escalaVertical}`}
+              />
+            </picture>
+          </div>
+          <figcaption class="mt-3 font-mono text-[12px] tracking-[0.08em] text-liquen uppercase">
+            Vilaflor <span class="text-brote">·</span> hileras de viña
+          </figcaption>
+        </figure>
+
+        <div class="col-span-6 lg:col-span-5 lg:col-start-8">
+          <p class="font-display text-[clamp(2rem,1rem+2.6vw,3.75rem)] leading-[1.05] tracking-[-0.02em] text-hueso">
+            Cada hilera, un surco. <em class="italic">Cada surco, un dato.</em>
+          </p>
+          <svg class="mt-10 block h-16 w-full" viewBox="0 0 1600 240" preserveAspectRatio="none" aria-hidden="true">
+            {surcos.map((s) => (
+              <path
+                d={s.d}
+                fill="none"
+                stroke={s.t > 0.5 ? "#5a3a26" : "#3a433b"}
+                stroke-opacity={0.5 + 0.5 * s.t}
+                stroke-width={0.9 + 1.6 * s.t}
+                vector-effect="non-scaling-stroke"
+              />
+            ))}
+          </svg>
+        </div>
+      </div>
+    )
+  }
 </section>
 
 <style>
@@ -110,13 +182,12 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
     );
   }
 
-  /* Los surcos aparecen donde la foto se funde. */
   .surcos {
     mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
   }
 
-  /* Acercamiento ligado al scroll: de 1.06 a 1 mientras la banda cruza la
-     pantalla. Sin soporte o con reduced-motion, la foto queda a escala 1. */
+  /* Acercamiento ligado al scroll, de --escala a 1. Solo en las imágenes
+     con margen de resolución (clase .acercar, decidida en el build). */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .acercar {
@@ -125,19 +196,15 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
 
       /* timeline y rango en regla aparte (ver Origen.astro). */
       img.acercar {
-        animation-timeline: --banda;
+        animation-timeline: view();
         animation-range: cover 0% cover 100%;
-      }
-
-      .vinedo {
-        view-timeline: --banda block;
       }
     }
   }
 
   @keyframes acercar {
     from {
-      transform: scale(1.06);
+      transform: scale(var(--escala));
     }
     to {
       transform: scale(1);
