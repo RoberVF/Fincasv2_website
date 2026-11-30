@@ -27,6 +27,13 @@ export const titular = {
 // TODO(Roberto): confirmar las rutas de demo y registro.
 const APP_URL = 'https://app.fincasv2.com';
 
+/**
+ * Si la demo ya existe. Mientras sea false, los botones «Probar la demo» se
+ * ven atenuados y no son enlaces (ver EnlaceDemo.astro): no hay ningún enlace
+ * a una dirección que no existe. TODO(Roberto): true cuando exista la demo.
+ */
+export const demoDisponible = false;
+
 export const links = {
   demo: `${APP_URL}/demo`,
   app: APP_URL,

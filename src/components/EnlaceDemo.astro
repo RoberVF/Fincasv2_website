@@ -1,0 +1,29 @@
+---
+// Botón «Probar la demo».
+// Mientras la demo no exista (demoDisponible = false en src/config/site.ts)
+// no es un enlace: un <a href> desactivado solo con CSS sigue siendo
+// enfocable con el teclado, se abre con Intro, los lectores de pantalla lo
+// anuncian como enlace y los buscadores lo siguen hasta una dirección que no
+// existe. Se muestra atenuado, sin href y con «(próximamente)» para lectores
+// de pantalla. Con demoDisponible = true, enlace normal a links.demo.
+import { links, demoDisponible } from "../config/site";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{
+  demoDisponible ? (
+    <a href={links.demo} class={className}>
+      <slot />
+    </a>
+  ) : (
+    <span class:list={[className, "pointer-events-none opacity-50 select-none"]} aria-disabled="true">
+      <slot />
+      <span class="sr-only">(próximamente)</span>
+    </span>
+  )
+}

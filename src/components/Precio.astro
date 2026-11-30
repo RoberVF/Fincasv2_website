@@ -1,8 +1,9 @@
 ---
+import EnlaceDemo from "./EnlaceDemo.astro";
 // Precio: tres planes anuales que solo cambian en el número de fincas.
 // Selector con radios + :has(), sin JavaScript. Sin medios de pago.
 import { planes, mensual } from "../data/planes";
-import { links, enlaceWhatsapp } from "../config/site";
+import { enlaceWhatsapp } from "../config/site";
 
 const euros = (n: number) => `${n.toLocaleString("es-ES")} €`;
 
@@ -114,12 +115,9 @@ const reglas = `@supports selector(:has(a)) {${planes
             </svg>
           </a>
         ))}
-        <a
-          href={links.demo}
-          class="pointer-events-none opacity-50 inline-flex h-12 items-center justify-center rounded-md border border-hueso/35 px-6 text-[15px] font-medium text-hueso transition-colors duration-200 hover:border-hueso sm:h-13 sm:text-[16px]"
-        >
+        <EnlaceDemo class="inline-flex h-12 items-center justify-center rounded-md border border-hueso/35 px-6 text-[15px] font-medium text-hueso transition-colors duration-200 hover:border-hueso sm:h-13 sm:text-[16px]">
           Probar la demo
-        </a>
+        </EnlaceDemo>
       </div>
     </div>
   </div>
