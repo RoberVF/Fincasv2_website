@@ -1,0 +1,146 @@
+---
+// Banda de la viña entre «Origen» y «Qué hace».
+// La foto se funde con el fondo arriba y abajo; en el degradado inferior
+// la viña se convierte en los surcos del hero (mismo trazo y color): las
+// hileras reales son las líneas de la web.
+// Dirección de arte: recorte 3:1 en escritorio y 4:3 en móvil
+// (scripts/imagenes/fotos.mjs). Al hacer scroll la foto se acerca un poco
+// (scale, solo transform); con reduced-motion queda quieta.
+import { getImage } from "astro:assets";
+import escritorio from "../assets/fotos/web/vinedo-escritorio.jpg";
+import movil from "../assets/fotos/web/vinedo-movil.jpg";
+
+const alt =
+  "Hileras de viña en ladera en Vilaflor, vistas desde arriba, con vegetación en primer plano y un talud de tierra roja.";
+
+// La foto original mide 1536 px de ancho y el recorte de escritorio 1206:
+// en pantallas grandes se amplía, así que esa versión va con más calidad.
+async function srcset(img: typeof escritorio, anchos: number[], format: "avif" | "webp", quality: number) {
+  const validos = anchos.filter((w) => w <= img.width);
+  const versiones = await Promise.all(validos.map((width) => getImage({ src: img, width, format, quality })));
+  return versiones.map((v, i) => `${v.src} ${validos[i]}w`).join(", ");
+}
+
+const fuentes = [
+  { media: "(min-width: 640px)", img: escritorio, anchos: [960, escritorio.width], sizes: "100vw", quality: 72 },
+  { media: undefined, img: movil, anchos: [480, movil.width], sizes: "100vw", quality: 55 },
+];
+
+const sources = (
+  await Promise.all(
+    fuentes.flatMap((f) =>
+      (["avif", "webp"] as const).map(async (format) => ({
+        media: f.media,
+        type: `image/${format}`,
+        srcset: await srcset(f.img, f.anchos, format, f.quality),
+        sizes: f.sizes,
+        width: f.img.width,
+        height: f.img.height,
+      })),
+    ),
+  )
+);
+const respaldo = await getImage({ src: movil, width: movil.width, format: "webp", quality: 55 });
+
+// Surcos como los del hero (planos a la izquierda, cayendo a la derecha).
+const surcos = Array.from({ length: 6 }, (_, i) => {
+  const t = i / 5;
+  const y = 18 + t * 150;
+  const caida = 20 + t * 60;
+  return { d: `M-20 ${y}C400 ${y - 4} 900 ${y + caida * 0.4} 1620 ${y + caida}`, t };
+});
+---
+
+<section class="vinedo relative overflow-hidden" aria-label="La viña de Vilaflor">
+  <div class="foto relative overflow-hidden h-[clamp(260px,72vw,340px)] sm:h-[clamp(300px,34vw,560px)]">
+    <picture>
+      {sources.map((s) => <source media={s.media} type={s.type} srcset={s.srcset} sizes={s.sizes} width={s.width} height={s.height} />)}
+      <img
+        src={respaldo.src}
+        alt={alt}
+        width={movil.width}
+        height={movil.height}
+        loading="lazy"
+        decoding="async"
+        fetchpriority="low"
+        class="acercar absolute inset-0 size-full object-cover"
+      />
+    </picture>
+
+    <!-- Fundido con el fondo arriba y abajo -->
+    <div class="fundido pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+    <!-- La viña se convierte en los surcos del hero -->
+    <svg
+      class="surcos pointer-events-none absolute inset-x-0 bottom-0 h-[46%] w-full"
+      viewBox="0 0 1600 240"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      {
+        surcos.map((s) => (
+          <path
+            d={s.d}
+            fill="none"
+            stroke={s.t > 0.5 ? "#5a3a26" : "#3a433b"}
+            stroke-opacity={0.4 + 0.4 * s.t}
+            stroke-width={0.9 + 2 * s.t}
+            vector-effect="non-scaling-stroke"
+          />
+        ))
+      }
+    </svg>
+
+  </div>
+
+  <p class="mx-auto max-w-[1440px] px-5 font-mono text-[11px] tracking-[0.08em] text-liquen uppercase sm:px-8 sm:text-[12px] lg:px-12">
+    Vilaflor <span class="text-brote">·</span> hileras de viña
+  </p>
+</section>
+
+<style>
+  .fundido {
+    background: linear-gradient(
+      to bottom,
+      var(--color-suelo) 0%,
+      rgb(11 13 11 / 0) 26%,
+      rgb(11 13 11 / 0) 52%,
+      rgb(11 13 11 / 0.85) 80%,
+      var(--color-suelo) 100%
+    );
+  }
+
+  /* Los surcos aparecen donde la foto se funde. */
+  .surcos {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 55%);
+  }
+
+  /* Acercamiento ligado al scroll: de 1.06 a 1 mientras la banda cruza la
+     pantalla. Sin soporte o con reduced-motion, la foto queda a escala 1. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .acercar {
+        animation: acercar linear both;
+      }
+
+      /* timeline y rango en regla aparte (ver Origen.astro). */
+      img.acercar {
+        animation-timeline: --banda;
+        animation-range: cover 0% cover 100%;
+      }
+
+      .vinedo {
+        view-timeline: --banda block;
+      }
+    }
+  }
+
+  @keyframes acercar {
+    from {
+      transform: scale(1.06);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+</style>
