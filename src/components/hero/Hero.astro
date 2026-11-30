@@ -1,0 +1,219 @@
+---
+import { buildField, VIEW_H, VIEW_W } from './field';
+import { links } from '../../config/site';
+
+const { earth, data, bars, grid } = buildField();
+const viewBox = `0 0 ${VIEW_W} ${VIEW_H}`;
+
+// TODO(Roberto): «Se instala en el móvil» presupone la PWA. Comprobar que
+// ya funciona antes de publicar la web.
+const facts = [
+  { icon: 'demo', text: 'Cuenta demo con datos de ejemplo' },
+  { icon: 'island', text: 'Hecha en Canarias' },
+  { icon: 'phone', text: 'Se instala en el móvil como una app' },
+] as const;
+---
+
+<section class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-titulo">
+  <!-- Campo: tierra (debajo) y dato (encima, revelado por el barrido) -->
+  <div class="field absolute inset-x-0 top-0 -z-10 h-[46%] sm:h-[56%]" aria-hidden="true">
+    <svg class="absolute inset-0 size-full" viewBox={viewBox} preserveAspectRatio="xMidYMid slice">
+      {
+        earth.map((l) => (
+          <path
+            d={l.d}
+            fill="none"
+            stroke={l.t > 0.5 ? '#5a3a26' : '#3a433b'}
+            stroke-opacity={0.5 + 0.5 * l.t}
+            stroke-width={0.9 + 2.6 * l.t}
+            vector-effect="non-scaling-stroke"
+          />
+        ))
+      }
+    </svg>
+
+    <div class="sweep absolute inset-0 overflow-hidden bg-suelo">
+      <div class="sweep-inner absolute inset-0">
+        <svg class="absolute inset-0 size-full" viewBox={viewBox} preserveAspectRatio="xMidYMid slice">
+          <g stroke="#252b26" stroke-width="1" vector-effect="non-scaling-stroke" stroke-dasharray="2 6">
+            {grid.map((x) => <line x1={x} y1="0" x2={x} y2={VIEW_H} vector-effect="non-scaling-stroke" />)}
+          </g>
+          {
+            bars.map((b) => (
+              <rect x={b.x - 5} y={b.y - b.h} width="10" height={b.h} rx="1.5" fill="#6ee7b7" fill-opacity="0.16" />
+            ))
+          }
+          {
+            data.map((l) => (
+              <path
+                d={l.d}
+                fill="none"
+                stroke={l.highlight ? '#10b981' : '#9da39b'}
+                stroke-opacity={l.highlight ? 0.95 : 0.12 + 0.3 * l.t}
+                stroke-width={l.highlight ? 1.75 : 0.8 + 0.8 * l.t}
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            ))
+          }
+          {
+            data
+              .filter((l) => l.highlight)
+              .flatMap((l) =>
+                l.points
+                  .filter((_, k) => k % 2 === 0)
+                  .map((p) => <circle cx={p.x} cy={p.y} r="4" fill="#0b0d0b" stroke="#10b981" stroke-width="2" />),
+              )
+          }
+        </svg>
+      </div>
+      <!-- La línea de barrido viaja con el borde del contenedor. -->
+      <span class="scanline absolute inset-y-0 right-0 w-px"></span>
+    </div>
+  </div>
+
+  <div class="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-24 sm:px-8 lg:px-12">
+    <p class="rise mb-5 font-mono text-[11px] tracking-[0.08em] text-liquen uppercase sm:mb-7 sm:text-[12px]" style="--d:0.2s">
+      Vilaflor, Tenerife <span class="text-brote">·</span> desde 2018
+    </p>
+
+    <h1
+      id="hero-titulo"
+      class="max-w-[13ch] text-[clamp(2.75rem,1.1rem+6.2vw,7rem)] leading-[0.98] tracking-[-0.02em] sm:max-w-none"
+    >
+      Lo que pasa en la finca,{' '}<br class="hidden sm:block" />
+      <em class="apuntado relative inline-block italic">
+        apuntado.
+        <svg class="underline-mark absolute left-0 -bottom-[0.06em] h-[0.16em] w-[96%]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 8.5C38 4 74 9.5 110 6.2S172 3.4 197 5" fill="none" stroke="#c4652f" stroke-width="3.2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+      </em>
+    </h1>
+
+    <div class="mt-6 flex flex-col gap-6 sm:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+      <p class="rise max-w-[46ch] text-[16.5px] leading-[1.55] text-liquen sm:text-[18px]" style="--d:0.45s">
+        Lleva el registro de tus fincas, el riego, la lluvia y los depósitos de agua. Hecha en una finca de
+        Tenerife, para agricultores como tú.
+      </p>
+      <div class="rise flex gap-2.5 sm:gap-3" style="--d:0.6s">
+        <a
+          href={links.demo}
+          class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-brote px-5 text-[15px] font-medium text-suelo transition-colors duration-200 hover:bg-brote-claro sm:h-13 sm:flex-none sm:px-6 sm:text-[16px]"
+        >
+          Probar la demo
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4" /></svg>
+        </a>
+        <a
+          href="#precio"
+          class="inline-flex h-12 flex-1 items-center justify-center rounded-md border border-ceniza px-5 text-[15px] font-medium text-hueso transition-colors duration-200 hover:border-liquen sm:h-13 sm:flex-none sm:px-6 sm:text-[16px]"
+        >
+          Ver precios
+        </a>
+      </div>
+    </div>
+
+    <ul class="mt-10 flex flex-col gap-3 border-t border-ceniza py-5 sm:mt-14 sm:flex-row sm:gap-0 sm:py-6 sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      {
+        facts.map((f, i) => (
+          <li
+            class="rise flex items-center gap-3 text-[14px] text-hueso/85 sm:flex-1 sm:px-6 sm:first:pl-0 sm:[&+li]:border-l sm:[&+li]:border-ceniza"
+            style={`--d:${0.8 + i * 0.12}s`}
+          >
+            <svg class="size-5 shrink-0 text-brote" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              {f.icon === 'demo' && <><rect x="3" y="3.5" width="14" height="13" rx="1.5" /><path d="M3 7.5h14M8 7.5v9M11 10.5h3.5M11 13.5h2" /></>}
+              {f.icon === 'island' && <path d="M1.5 15.5h17M3.5 15.5l5-8 1.6 2 1.4-2.5 5 8.5M8.5 7.5l1.6 2" />}
+              {f.icon === 'phone' && <><rect x="5.5" y="2" width="9" height="16" rx="2" /><path d="M8.5 15h3" /></>}
+            </svg>
+            {f.text}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* El campo se funde arriba (cabecera) y abajo (texto). */
+  .field {
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 62%, transparent 100%);
+  }
+
+  /* ── Barrido «del surco al dato» ───────────────────────────────────
+     Solo transform: el contenedor (overflow hidden) se desplaza y su
+     contenido hace la traslación inversa, así que el gráfico se queda
+     quieto y lo que avanza es el borde. El estado de reposo es el
+     final (55 % dato, 45 % tierra), que es lo que se ve sin animación. */
+  .sweep {
+    transform: translateX(-45%);
+  }
+
+  .sweep-inner {
+    transform: translateX(45%);
+  }
+
+  .scanline {
+    background: linear-gradient(to bottom, transparent, #10b981 30%, #10b981 70%, transparent);
+    opacity: 0.55;
+  }
+
+  /* Halo del barrido: una banda suave detrás de la línea. */
+  .scanline::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    width: 140px;
+    background: linear-gradient(to left, rgb(16 185 129 / 0.12), transparent);
+  }
+
+  @media (max-width: 639px) {
+    .sweep { transform: translateX(-40%); }
+    .sweep-inner { transform: translateX(40%); }
+  }
+
+  /* ── Entrada ─────────────────────────────────────────────────────
+     El h1 no se anima: es el LCP y se pinta en cuanto llega la fuente.
+     Lo demás sube y aparece con opacidad + transform. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sweep {
+      animation: sweep 2.6s var(--ease-in-out-soft) 0.35s backwards;
+    }
+
+    .sweep-inner {
+      animation: sweep-inner 2.6s var(--ease-in-out-soft) 0.35s backwards;
+    }
+
+    .scanline {
+      animation: scan-settle 3.4s ease-out 0.35s backwards;
+    }
+
+    .rise {
+      animation: rise 0.9s var(--ease-out-expo) var(--d, 0s) backwards;
+    }
+
+    .underline-mark {
+      transform-origin: left center;
+      animation: mark 0.7s var(--ease-out-expo) 2.7s backwards;
+    }
+  }
+
+  @keyframes sweep {
+    from { transform: translateX(-100%); }
+  }
+
+  @keyframes sweep-inner {
+    from { transform: translateX(100%); }
+  }
+
+  @keyframes scan-settle {
+    from, 75% { opacity: 1; }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+
+  @keyframes mark {
+    from { transform: scaleX(0); }
+  }
+</style>
