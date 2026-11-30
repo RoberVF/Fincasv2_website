@@ -24,7 +24,7 @@ Una vez contratada la app, el cliente ya no vuelve a la web: entra directamente 
 
 - Astro (salida estática) + React solo en las islas que lo necesiten + Tailwind.
 - Despliegue en Cloudflare Pages: sin backend, sin SSR y ningún archivo de más de 25 MB.
-- Formulario de contacto mediante un servicio externo de formularios, sin servidor propio. TODO: elegir el servicio.
+- Formulario de contacto con Web3Forms (servicio externo, sin servidor propio): HTML puro que envía a `https://api.web3forms.com/submit`. La clave pública va en `PUBLIC_WEB3FORMS_KEY` (ver `.env.example`). Web3Forms es encargado del tratamiento y debe aparecer en la política de privacidad.
 - Analítica: Cloudflare Web Analytics, sin cookies y sin banner.
 
 ## Dirección visual
