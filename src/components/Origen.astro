@@ -1,7 +1,22 @@
 ---
 // Origen: la finca de G. Morales en Vilaflor, 2018.
 import { Picture } from "astro:assets";
-import fotoFinca from "../assets/fotos/finca-vilaflor-4x5.jpg";
+import uvaNegra from "../assets/fotos/web/racimo-uva-negra.jpg";
+import uvaBlanca from "../assets/fotos/web/racimo-uva-blanca.jpg";
+
+// Racimos de la finca, junto a la cita (scripts/imagenes/fotos.mjs).
+const racimos = [
+  {
+    src: uvaNegra,
+    alt: "Racimos de uva negra colgando de la cepa entre hojas de parra, sobre suelo volcánico.",
+    pie: "Uva negra",
+  },
+  {
+    src: uvaBlanca,
+    alt: "Racimos de uva blanca en la cepa, junto al tronco y la manguera del riego por goteo.",
+    pie: "Uva blanca",
+  },
+];
 
 const story =
   "Todo nació en 2018, a pie de viña en Vilaflor, con una herramienta creada a medida para un único agricultor que llevaba la gestión de su finca de cabeza. Con el tiempo, él mismo lo resumió así: «Al principio no la echas en falta. Cuando te acostumbras, ya no sabes trabajar sin ella.»";
@@ -24,8 +39,8 @@ const ledger = [
   aria-labelledby="origen-titulo"
 >
   <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0 lg:px-12">
-    <!-- Orden en móvil: año, texto, foto. En escritorio, año y foto a la
-         izquierda y texto a la derecha ocupando las dos filas. -->
+    <!-- Orden en móvil: año, texto, racimos. En escritorio, año y racimos a
+         la izquierda y texto (con la cita) a la derecha en las dos filas. -->
     <div class="relative lg:col-span-5 lg:col-start-1 lg:row-start-1">
       <p
         class="year pointer-events-none font-display text-[clamp(7.5rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] select-none"
@@ -71,20 +86,28 @@ const ledger = [
       </dl>
     </div>
 
-    <figure class="relative max-w-[420px] lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-10">
-      <!-- Recorte 4:5 generado por scripts/imagenes/recortar.py. Prioridad baja:
-           está cerca del hero y no debe competir con las fuentes del titular. -->
-      <Picture
-        src={fotoFinca}
-        alt="Riego por aspersión en una finca de papas de Vilaflor, entre muros de piedra y con el pinar al fondo."
-        formats={["avif", "webp"]}
-        widths={[420, 640, 840]}
-        sizes="(min-width: 1024px) 420px, calc(100vw - 40px)"
-        quality={40}
-        fetchpriority="low"
-        class="block aspect-[4/5] h-auto w-full rounded-sm object-cover"
-      />
-      <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-liquen uppercase">
+    <figure class="relative lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-10">
+      <!-- Pareja de racimos, la segunda algo más baja. Prioridad baja: están
+           cerca del hero y no deben competir con las fuentes del titular. -->
+      <div class="grid max-w-[460px] grid-cols-2 gap-3 sm:gap-4">
+        {racimos.map((r, i) => (
+          <div class:list={[i === 1 && "mt-10 sm:mt-14"]}>
+            <Picture
+              src={r.src}
+              alt={r.alt}
+              formats={["avif", "webp"]}
+              widths={[300, 460, 624]}
+              sizes="(min-width: 1024px) 222px, calc(50vw - 28px)"
+              quality={50}
+              loading="lazy"
+              fetchpriority="low"
+              class="block aspect-[3/4] h-auto w-full rounded-sm object-cover"
+            />
+            <p class="mt-2 font-mono text-[11px] tracking-[0.06em] text-liquen uppercase">{r.pie}</p>
+          </div>
+        ))}
+      </div>
+      <figcaption class="mt-4 font-mono text-[11px] tracking-[0.06em] text-liquen uppercase">
         Vilaflor, Tenerife <span class="text-brote">·</span> uva
       </figcaption>
     </figure>
