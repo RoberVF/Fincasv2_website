@@ -16,6 +16,13 @@ export const links = {
   app: APP_URL,
 } as const;
 
+// WhatsApp de contratación (formato internacional, sin «+» ni espacios).
+export const whatsapp = '34618674030';
+
+/** Enlace wa.me con un mensaje ya escrito. */
+export const enlaceWhatsapp = (mensaje: string) =>
+  `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
+
 export const nav = [
   { href: '#que-hace', label: 'Qué hace' },
   { href: '#hoja-de-ruta', label: 'Hoja de ruta' },
