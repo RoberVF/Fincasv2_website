@@ -1,0 +1,78 @@
+---
+// Preguntas frecuentes con <details>/<summary> nativo, sin JavaScript.
+// Ninguna abierta por defecto. «+» que gira a «×» y respuesta con
+// fundido de opacidad; la altura no se anima.
+import { preguntas } from '../data/preguntas';
+import { enlaceWhatsapp } from '../config/site';
+---
+
+<section id="preguntas" class="relative py-24 sm:py-32 lg:py-40" aria-labelledby="preguntas-titulo">
+  <div class="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:px-12">
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-24">
+        <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">Preguntas frecuentes</p>
+        <h2 id="preguntas-titulo" class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+          Lo que suelen preguntar
+        </h2>
+        <a
+          href={enlaceWhatsapp('Hola, tengo una duda sobre Fincasv2.')}
+          target="_blank"
+          rel="noopener"
+          class="group mt-2 inline-block py-3 text-[16.5px] text-liquen transition-colors hover:text-hueso sm:text-[17px]"
+        >
+          ¿Te queda alguna duda? Pregunta por&nbsp;WhatsApp&nbsp;<span
+            class="inline-block transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-ceniza lg:col-span-7 lg:col-start-6">
+      {
+        preguntas.map((p) => (
+          <details class="pregunta border-b border-ceniza">
+            <summary class="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 text-[16.5px] font-medium text-hueso sm:text-[18px]">
+              <span>{p.pregunta}</span>
+              <svg class="signo size-4 shrink-0 text-liquen" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                <path d="M8 1.5v13M1.5 8h13" />
+              </svg>
+            </summary>
+            <p class="respuesta max-w-[62ch] pr-10 pb-6 text-[16px] leading-relaxed text-liquen sm:text-[17px]">{p.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover .signo,
+  details[open] .signo {
+    color: var(--color-hueso);
+  }
+
+  /* «+» → «×»: el mismo trazo girado 45°. */
+  .signo {
+    transition: transform 0.3s var(--ease-out-expo), color 0.2s;
+  }
+
+  details[open] .signo {
+    transform: rotate(45deg);
+  }
+
+  /* La respuesta aparece con un fundido (la animación se reinicia cada
+     vez que se abre porque el contenido pasa a renderizarse). */
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] .respuesta {
+      animation: fundido 0.35s ease-out;
+    }
+  }
+
+  @keyframes fundido {
+    from { opacity: 0; }
+  }
+</style>
