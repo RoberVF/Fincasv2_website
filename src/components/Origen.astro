@@ -1,0 +1,135 @@
+---
+// Origen: la finca de G. Morales en Vilaflor, 2018.
+// Solo hechos de CLAUDE.md: papas y uva, Vilaflor, 2018, versión
+// profesional de aquella app, la sigue usando su familia.
+
+const story =
+  'En 2018, G. Morales necesitaba llevar la cuenta de sus cultivos de papas y uva en Vilaflor, en el sur de Tenerife. Para eso se hizo una primera app, sencilla y a su medida. Fincasv2 es la versión profesional de aquella herramienta, y en esa finca se sigue usando.';
+
+// El párrafo se enciende palabra a palabra con el scroll. Cada palabra
+// recibe su tramo de la línea de tiempo (en % de `cover`): empieza cuando
+// el párrafo ya ha entrado entero por abajo (~18 %) y acaba cuando llega
+// al centro de la pantalla (~50 %).
+const words = story.split(' ');
+const span = (i: number) => {
+  const start = 18 + (i / words.length) * 30;
+  return `--s:${start.toFixed(1)}%;--e:${(start + 4).toFixed(1)}%`;
+};
+
+const ledger = [
+  { when: '2018', what: 'Primera versión', where: 'Papas y uva · Vilaflor' },
+  { when: 'Hoy', what: 'Fincasv2', where: 'La usa la familia de G. Morales' },
+];
+---
+
+<section id="origen" class="relative overflow-hidden py-24 sm:py-32 lg:pt-28 lg:pb-40" aria-labelledby="origen-titulo">
+  <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0 lg:px-12">
+    <!-- Orden en móvil: año, texto, foto. En escritorio, año y foto a la
+         izquierda y texto a la derecha ocupando las dos filas. -->
+    <div class="relative lg:col-span-5 lg:col-start-1 lg:row-start-1">
+      <p
+        class="year pointer-events-none font-display text-[clamp(7.5rem,30vw,22rem)] leading-[0.8] tracking-[-0.04em] select-none"
+        aria-hidden="true"
+      >
+        2018
+      </p>
+    </div>
+
+    <div class="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:pt-[clamp(2rem,8vw,9rem)]">
+      <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">Origen</p>
+      <h2
+        id="origen-titulo"
+        class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]"
+      >
+        Nació en una finca, <em class="italic">no en una oficina.</em>
+      </h2>
+
+      <p class="story mt-8 max-w-[34ch] text-[clamp(1.3rem,1rem+1.1vw,1.85rem)] leading-[1.4] text-hueso sm:mt-10">
+        {
+          words.map((w, i) => (
+            <>
+              <span class="w" style={span(i)}>{w}</span>{' '}
+            </>
+          ))
+        }
+      </p>
+
+      <dl class="mt-12 border-t border-ceniza sm:mt-16">
+        {
+          ledger.map((row) => (
+            <div class="grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 border-b border-ceniza py-4 sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:py-5">
+              <dt class="font-mono text-[13px] text-brote sm:row-span-1">{row.when}</dt>
+              <dd class="text-[15px] text-hueso">{row.what}</dd>
+              <dd class="col-start-2 text-[14px] text-liquen sm:col-start-auto sm:text-right">{row.where}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <figure class="relative max-w-[420px] lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:mt-10">
+      <!-- TODO(Roberto): foto real de la finca, hecha con el móvil. -->
+      <div
+        class="grid aspect-[4/5] place-items-center rounded-sm border border-dashed border-ceniza bg-basalto/60 p-6 text-center"
+      >
+        <div>
+          <p class="font-mono text-[13px] text-hueso">[FOTO FINCA]</p>
+          <p class="mt-2 text-[13px] text-liquen">Foto real de la finca de Vilaflor,<br />hecha con el móvil.</p>
+        </div>
+      </div>
+      <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-liquen uppercase">
+        Vilaflor, Tenerife <span class="text-brote">·</span> papas y uva
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* «2018» en contorno: está, pero no compite con el texto. */
+  .year {
+    color: transparent;
+    -webkit-text-stroke: 1px #3a433b;
+  }
+
+  /* Párrafo que se enciende con el scroll (CSS scroll-driven animations).
+     Solo opacidad. Sin soporte o con reduced-motion se ve entero. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .story {
+        view-timeline: --historia block;
+      }
+
+      .story .w {
+        animation: encender linear both;
+      }
+
+      .year {
+        animation: subir linear both;
+      }
+
+      /* animation-timeline y animation-range van en reglas aparte y más
+         específicas: si comparten regla con `animation`, el minificador
+         los funde en un shorthand inválido (no admite timeline) y el
+         navegador descarta la declaración entera. */
+      .story span.w {
+        animation-timeline: --historia;
+        animation-range: cover var(--s) cover var(--e);
+      }
+
+      p.year {
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+
+  @keyframes encender {
+    from { opacity: 0.18; }
+    to { opacity: 1; }
+  }
+
+  @keyframes subir {
+    from { transform: translateY(12%); }
+    to { transform: translateY(-12%); }
+  }
+</style>
