@@ -1,27 +1,28 @@
 ---
-// La viña de Vilaflor, entre «Origen» y «Qué hace».
+// La huerta de papas de Vilaflor, entre «Origen» y «Qué hace».
 //
 // - Móvil (< 768 px): banda a todo el ancho que se funde con el fondo; en
-//   el degradado inferior la viña se convierte en los surcos del hero.
+//   el degradado inferior la huerta se convierte en los surcos del hero.
 // - Escritorio: si el original tiene resolución suficiente
 //   (ANCHO_MINIMO_BANDA), la misma banda a todo el ancho. Si no, un bloque
 //   contenido con la foto en vertical a un lado y una frase al otro.
 //
-// La foto actual mide 1536 px de ancho: en escritorio va el bloque. Al
-// sustituirla por el original a resolución completa y regenerar con
-// `node scripts/imagenes/fotos.mjs`, la banda vuelve sola.
+// La foto actual mide 1792 px de ancho: en escritorio va el bloque. Al
+// sustituir src/assets/fotos/huerta-papas.jpg por el original a resolución
+// completa y regenerar con `node scripts/imagenes/fotos.mjs`, la banda
+// vuelve sola.
 //
 // El acercamiento con el scroll solo se aplica si no amplía la imagen por
 // encima de su resolución real en una pantalla 2x (escalaSegura).
 import { getImage } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import banda from "../assets/fotos/web/vinedo-banda.jpg";
-import movil from "../assets/fotos/web/vinedo-movil.jpg";
-import vertical from "../assets/fotos/web/vinedo-vertical.jpg";
+import banda from "../assets/fotos/web/huerta-banda.jpg";
+import movil from "../assets/fotos/web/huerta-movil.jpg";
+import vertical from "../assets/fotos/web/huerta-vertical.jpg";
 import medidas from "../assets/fotos/web/medidas.json";
 
 const ANCHO_MINIMO_BANDA = 3000; // px del original
-const bandaEnEscritorio = medidas["finca-desde-arriba.jpg"].width >= ANCHO_MINIMO_BANDA;
+const bandaEnEscritorio = medidas["huerta-papas.jpg"].width >= ANCHO_MINIMO_BANDA;
 
 const CALIDAD = 80;
 const DENSIDAD = 2; // se diseña para pantallas 2x
@@ -52,21 +53,31 @@ async function fuentes(img: ImageMetadata, anchos: number[], sizes: string, medi
   );
 }
 
+// La escala se calcula antes que las fuentes: `sizes` declara el tamaño ya
+// ampliado, para que el navegador elija una variante que aguante el
+// acercamiento sin pasar de 1 píxel de imagen por píxel de pantalla.
+const escalaBanda = bandaEnEscritorio ? escalaSegura(banda.width, 1920) : escalaSegura(movil.width, 767);
+const escalaVertical = escalaSegura(vertical.width, VERTICAL_ANCHO_CSS);
+const vw = (escala: number) => `${Math.ceil(escala * 100)}vw`;
+
 // Banda: en móvil siempre; en escritorio solo con resolución suficiente.
 const fuentesBanda = [
-  ...(bandaEnEscritorio ? await fuentes(banda, [1440, 1920, 2560, 2880], "100vw", "(min-width: 768px)") : []),
-  ...(await fuentes(movil, [480, 800, 1170], "100vw")),
+  ...(bandaEnEscritorio ? await fuentes(banda, [1440, 1920, 2560, 2880], vw(escalaBanda), "(min-width: 768px)") : []),
+  ...(await fuentes(movil, [480, 800, 1170], vw(escalaBanda))),
 ];
 const respaldoBanda = await getImage({ src: movil, width: movil.width, format: "webp", quality: CALIDAD });
-const escalaBanda = bandaEnEscritorio ? escalaSegura(banda.width, 1920) : escalaSegura(movil.width, 767);
 
 // Bloque de escritorio con la foto vertical.
-const fuentesVertical = await fuentes(vertical, [800, 1200], `(min-width: 768px) min(${VERTICAL_ANCHO_CSS}px, 45vw)`);
+const anchoVertical = Math.ceil(VERTICAL_ANCHO_CSS * escalaVertical);
+const fuentesVertical = await fuentes(
+  vertical,
+  [800, 1200],
+  `(min-width: 768px) min(${anchoVertical}px, ${Math.ceil(45 * escalaVertical)}vw)`,
+);
 const respaldoVertical = await getImage({ src: vertical, width: 800, format: "webp", quality: CALIDAD });
-const escalaVertical = escalaSegura(vertical.width, VERTICAL_ANCHO_CSS);
 
 const alt =
-  "Huerta de papas.";
+  "Huerta de papas en Vilaflor, con las matas en hileras, un muro de piedra seca, un tanque de agua y el pinar al fondo.";
 
 // Surcos como los del hero (planos a la izquierda, cayendo a la derecha).
 const surcos = Array.from({ length: 6 }, (_, i) => {
@@ -77,7 +88,7 @@ const surcos = Array.from({ length: 6 }, (_, i) => {
 });
 ---
 
-<section class="vinedo relative" aria-label="La viña de Vilaflor">
+<section class="huerta relative" aria-label="La huerta de papas de Vilaflor">
   <!-- Banda a todo el ancho (móvil; y escritorio cuando la foto lo permita) -->
   <div class:list={["banda", !bandaEnEscritorio && "md:hidden"]}>
     <div class="relative h-[clamp(260px,72vw,420px)] overflow-hidden md:h-[clamp(300px,34vw,560px)]">
