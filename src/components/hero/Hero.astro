@@ -71,9 +71,15 @@ const viewBox = `0 0 ${VIEW_W} ${VIEW_H}`;
 
     <h1
       id="hero-titulo"
-      class="max-w-[13ch] text-[clamp(2.75rem,1.1rem+6.2vw,7rem)] leading-[0.98] tracking-[-0.02em] sm:max-w-none"
+      class="text-[clamp(2.75rem,1.1rem+6.2vw,7rem)] leading-[0.98] tracking-[-0.02em]"
     >
-      Lo que pasa en la finca,{' '}<br class="hidden sm:block" />
+      <!-- Saltos de línea fijos: líneas cortas que caben igual con Fraunces
+           que con la fuente de respaldo, para que el titular no cambie de
+           número de líneas (ni se mueva, CLS) al llegar la fuente. Las dos
+           líneas largas solo desde xl, donde caben con ambas. -->
+      <span class="block xl:inline">Lo que pasa</span>{' '}<span class="block xl:inline">en la finca,</span><br
+        class="hidden xl:block"
+      />
       <em class="apuntado relative inline-block italic">
         apuntado.
         <svg class="underline-mark absolute left-0 -bottom-[0.06em] h-[0.16em] w-[96%]" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true">
@@ -83,7 +89,7 @@ const viewBox = `0 0 ${VIEW_W} ${VIEW_H}`;
     </h1>
 
     <div class="mt-6 flex flex-col gap-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:mt-8 sm:pb-16 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-20">
-      <p class="rise max-w-[46ch] text-[16.5px] leading-[1.55] text-liquen sm:text-[18px]" style="--d:0.45s">
+      <p class="rise max-w-[34rem] text-[16.5px] leading-[1.55] text-liquen sm:text-[18px]" style="--d:0.45s">
         Lleva el registro de tus fincas, el riego, la lluvia y los tanques de agua. Hecha en una finca de
         Tenerife, para agricultores como tú.
       </p>
