@@ -1,22 +1,73 @@
 ---
-// Pie provisional: se completa en el paso de la sección 8.
+// Pie: contacto, navegación y textos legales (obligatorios: LSSI y RGPD).
 import Logo from './Logo.astro';
+import { nav, titular, telefono, enlaceWhatsapp } from '../config/site';
 
 const legal = [
   { href: '/aviso-legal', label: 'Aviso legal' },
   { href: '/privacidad', label: 'Privacidad' },
   { href: '/cookies', label: 'Cookies' },
 ];
+
+const año = new Date().getFullYear();
+const enlace = 'text-hueso/85 transition-colors hover:text-hueso';
+const titulo = 'font-mono text-[11px] tracking-[0.08em] text-liquen uppercase';
 ---
 
 <footer class="border-t border-ceniza">
-  <div class="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-    <span class="flex items-center gap-2.5 text-liquen">
-      <Logo class="h-6 text-brote" />
-      <span class="text-[14px]">Fincasv2 · <span class="font-mono text-[12px]">[EMAIL]</span></span>
-    </span>
-    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-liquen">
-      {legal.map((l) => <li><a href={l.href} class="hover:text-hueso">{l.label}</a></li>)}
-    </ul>
+  <div class="mx-auto max-w-[1440px] px-5 pt-16 pb-[max(2rem,env(safe-area-inset-bottom))] sm:px-8 sm:pt-20 lg:px-12">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-x-8">
+      <div class="sm:col-span-2 lg:col-span-5">
+        <a href="/" class="inline-flex items-center gap-3 text-hueso" aria-label="Fincasv2, inicio">
+          <Logo class="h-10 text-brote" />
+          <span class="font-display text-[28px] tracking-[-0.02em]">Fincasv2</span>
+        </a>
+        <p class="mt-4 max-w-[34ch] text-[15px] text-liquen">
+          Gestión de fincas, riego, lluvia y tanques. Hecha en una finca de Tenerife.
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class={titulo}>Contacto</p>
+        <ul class="mt-4 flex flex-col text-[15px]">
+          <li>
+            <a href={`mailto:${titular.email}`} class:list={[enlace, 'inline-block py-2 break-all']}>{titular.email}</a>
+          </li>
+          <li>
+            <a href={enlaceWhatsapp('Hola, tengo una consulta sobre Fincasv2.')} target="_blank" rel="noopener" class:list={[enlace, 'inline-block py-2']}>
+              WhatsApp · <span class="font-mono text-[14px]">{telefono}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <nav aria-label="Secciones" class="lg:col-span-2">
+        <p class={titulo}>La web</p>
+        <ul class="mt-4 flex flex-col text-[15px]">
+          {nav.map((n) => <li><a href={n.href} class:list={[enlace, 'inline-block py-2']}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav aria-label="Legal" class="lg:col-span-2">
+        <p class={titulo}>Legal</p>
+        <ul class="mt-4 flex flex-col text-[15px]">
+          {legal.map((l) => <li><a href={l.href} class:list={[enlace, 'inline-block py-2']}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Surcos del logo como cierre -->
+    <svg class="mt-16 block h-10 w-full" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#252b26" stroke-width="1" vector-effect="non-scaling-stroke">
+        <path d="M0 6C300 4 700 8 1200 22" vector-effect="non-scaling-stroke" />
+        <path d="M0 16C300 14 700 18 1200 32" vector-effect="non-scaling-stroke" />
+        <path d="M0 26C300 24 700 28 1200 40" vector-effect="non-scaling-stroke" />
+      </g>
+    </svg>
+
+    <div class="mt-6 flex flex-col gap-2 text-[13px] text-liquen sm:flex-row sm:justify-between">
+      <p>© {año} {titular.nombre}</p>
+      <p>Hecha en Canarias</p>
+    </div>
   </div>
 </footer>
