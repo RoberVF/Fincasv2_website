@@ -1,10 +1,10 @@
 ---
 // Precio: tres planes anuales que solo cambian en el número de fincas.
 // Selector con radios + :has(), sin JavaScript. Sin medios de pago.
-import { planes, mensual } from '../data/planes';
-import { links, enlaceWhatsapp } from '../config/site';
+import { planes, mensual } from "../data/planes";
+import { links, enlaceWhatsapp } from "../config/site";
 
-const euros = (n: number) => `${n.toLocaleString('es-ES')} €`;
+const euros = (n: number) => `${n.toLocaleString("es-ES")} €`;
 
 // Mostrar solo el precio y el enlace del plan marcado. Las reglas se generan
 // desde los datos para que añadir o quitar un plan no toque el CSS.
@@ -14,27 +14,41 @@ const reglas = `@supports selector(:has(a)) {${planes
     (p) =>
       `#precio:has(#plan-${p.id}:checked) [data-plan]:not([data-plan="${p.id}"]) { display: none; }`,
   )
-  .join('\n')}}`;
+  .join("\n")}}`;
 ---
 
-<section id="precio" class="precio relative bg-monte text-hueso" aria-labelledby="precio-titulo">
+<section
+  id="precio"
+  class="precio relative bg-monte text-hueso"
+  aria-labelledby="precio-titulo"
+>
   <div class="mx-auto grid max-w-[1440px] gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:px-12 lg:py-32">
     <!-- Pregunta y selector -->
     <div class="lg:col-span-6">
-      <p class="font-mono text-[11px] tracking-[0.08em] text-brote-claro uppercase sm:text-[12px]">Precio</p>
+      <p class="font-mono text-[11px] tracking-[0.08em] text-brote-claro uppercase sm:text-[12px]">
+        Precio
+      </p>
       <fieldset class="mt-4">
-        <legend id="precio-titulo" class="font-display text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+        <legend
+          id="precio-titulo"
+          class="font-display text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]"
+        >
           ¿Cuántas fincas llevas?
         </legend>
         <div class="segmentos mt-7 grid grid-cols-3 gap-1 rounded-lg border border-hueso/20 bg-suelo/35 p-1 sm:mt-10 lg:max-w-[520px]">
-          {
-            planes.map((p, i) => (
-              <label class="opcion relative grid h-12 cursor-pointer place-items-center rounded-md text-[15px] font-medium text-hueso/75 transition-colors duration-200 hover:text-hueso sm:h-14 sm:text-[16px]">
-                <input type="radio" name="plan" id={`plan-${p.id}`} value={p.id} class="sr-only" checked={i === 0} />
-                <span>{p.opcion}</span>
-              </label>
-            ))
-          }
+          {planes.map((p, i) => (
+            <label class="opcion relative grid h-12 cursor-pointer place-items-center rounded-md text-[15px] font-medium text-hueso/75 transition-colors duration-200 hover:text-hueso sm:h-14 sm:text-[16px]">
+              <input
+                type="radio"
+                name="plan"
+                id={`plan-${p.id}`}
+                value={p.id}
+                class="sr-only"
+                checked={i === 0}
+              />
+              <span>{p.opcion}</span>
+            </label>
+          ))}
         </div>
       </fieldset>
     </div>
@@ -42,40 +56,58 @@ const reglas = `@supports selector(:has(a)) {${planes
     <!-- Precio del plan elegido -->
     <div class="lg:col-span-5 lg:col-start-8">
       <div aria-live="polite">
-        {
-          planes.map((p) => (
-            <div data-plan={p.id} class="plan">
-              <p class="flex items-baseline gap-3">
-                <span class="font-display text-[clamp(4.5rem,2.5rem+8vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
-                  {euros(p.precioAnual)}
-                </span>
-                <span class="font-mono text-[15px] text-hueso/80 sm:text-[17px]">/año</span>
-              </p>
-              <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">menos de {euros(mensual(p))} al mes</p>
-            </div>
-          ))
-        }
+        {planes.map((p) => (
+          <div data-plan={p.id} class="plan">
+            <p class="flex items-baseline gap-3">
+              <span class="font-display text-[clamp(4.5rem,2.5rem+8vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
+                {euros(p.precioAnual)}
+              </span>
+              <span class="font-mono text-[15px] text-hueso/80 sm:text-[17px]">
+                /año
+              </span>
+            </p>
+            <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">
+              menos de {euros(mensual(p))} al mes
+            </p>
+            <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">
+              Precios por definir. <em class="italic">Pronto estarán disponibles.</em>
+            </p>
+          </div>
+        ))}
       </div>
 
       <p class="mt-6 max-w-[42ch] text-[15px] text-hueso/85 sm:mt-8 sm:text-[16px]">
-        Todos los planes incluyen todas las funciones. Pago anual, sin permanencia.
+        Todos los planes incluyen todas las funciones. Pago anual, sin
+        permanencia.
       </p>
 
       <div class="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:gap-3">
-        {
-          planes.map((p) => (
-            <a
-              data-plan={p.id}
-              href={enlaceWhatsapp(`Hola, quiero contratar Fincasv2, plan ${p.nombre}.`)}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brote px-6 text-[15px] font-medium text-suelo transition-colors duration-200 hover:bg-brote-claro sm:h-13 sm:text-[16px]"
+        {planes.map((p) => (
+          <a
+            data-plan={p.id}
+            href={enlaceWhatsapp(
+              `Hola, quiero contratar Fincasv2, plan ${p.nombre}.`,
+            )}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-brote px-6 text-[15px] font-medium text-suelo transition-colors duration-200 hover:bg-brote-claro sm:h-13 sm:text-[16px]"
+          >
+            Contratar por WhatsApp
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             >
-              Contratar por WhatsApp
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4" /></svg>
-            </a>
-          ))
-        }
+              <path d="M2 7h10M8 3l4 4-4 4" />
+            </svg>
+          </a>
+        ))}
         <a
           href={links.demo}
           class="inline-flex h-12 items-center justify-center rounded-md border border-hueso/35 px-6 text-[15px] font-medium text-hueso transition-colors duration-200 hover:border-hueso sm:h-13 sm:text-[16px]"
@@ -110,6 +142,9 @@ const reglas = `@supports selector(:has(a)) {${planes
   }
 
   @keyframes cambio {
-    from { opacity: 0; transform: translateY(8px); }
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
 </style>

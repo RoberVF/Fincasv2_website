@@ -15,9 +15,9 @@ export interface Plan {
 }
 
 export const planes: Plan[] = [
-  { id: 'hasta-3', opcion: 'Hasta 3', nombre: 'hasta 3 fincas', precioAnual: 49 },
-  { id: 'hasta-8', opcion: 'Hasta 8', nombre: 'hasta 8 fincas', precioAnual: 99 },
-  { id: 'sin-limite', opcion: 'Sin límite', nombre: 'sin límite de fincas', precioAnual: 199 },
+  { id: 'hasta-3', opcion: 'Hasta 3', nombre: 'hasta 3 fincas', precioAnual: 0 },
+  { id: 'hasta-8', opcion: 'Hasta 8', nombre: 'hasta 8 fincas', precioAnual: 0 },
+  { id: 'sin-limite', opcion: 'Sin límite', nombre: 'sin límite de fincas', precioAnual: 0 },
 ];
 
 /** Equivalente mensual redondeado hacia arriba: «menos de 5 € al mes». */

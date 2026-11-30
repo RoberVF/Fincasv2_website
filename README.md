@@ -1,43 +1,74 @@
-# Astro Starter Kit: Minimal
+# Fincasv2 · Web
 
-```sh
-npm create astro@latest -- --template minimal
+Web comercial de [Fincasv2](https://dominio.invalid), un SaaS de gestión agrícola para pequeños y medianos agricultores: registro de fincas, riego, lluvia y depósitos de agua.
+
+Este repositorio contiene solo la landing. La aplicación (Laravel + Filament) vive en otro repositorio y no comparte código con este: la web se limita a enlazar a ella.
+
+## Stack
+
+- **Astro** con salida 100 % estática
+- **Tailwind CSS v4**, con los tokens de diseño definidos en `src/styles/global.css` (`@theme`)
+- **React**, disponible para islas puntuales (ahora mismo la página no carga JavaScript de React)
+- Fuentes autoalojadas con Fontsource: Fraunces, Geist y Geist Mono (solo el subconjunto latino)
+- Despliegue en **Cloudflare Pages**
+
+## Desarrollo
+
+Requisitos: Node.js en su versión LTS actual.
+
+```bash
+npm install
+npm run dev       # servidor de desarrollo en http://localhost:4321
+npm run build     # genera la web estática en dist/
+npm run preview   # sirve dist/ en local para revisarla antes de desplegar
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Para probarla en el móvil, conectado a la misma wifi:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run dev -- --host
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+### Variables de entorno
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Copia `.env.example` a `.env` y rellena:
 
-Any static assets, like images, can be placed in the `public/` directory.
+| Variable | Para qué sirve |
+| --- | --- |
+| `PUBLIC_WEB3FORMS_KEY` | Clave de acceso de Web3Forms para el formulario de entidades. Es pública por diseño. |
 
-## 🧞 Commands
+En Cloudflare Pages, la misma variable se configura en *Settings → Variables and Secrets*.
 
-All commands are run from the root of the project, from a terminal:
+## Dónde se cambia cada cosa
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Qué | Dónde |
+| --- | --- |
+| Precios y planes | `src/data/planes.ts` |
+| Datos del sitio (titular, domicilio, contacto) | `site.ts` |
+| Colores, tipografías y curvas de animación | `src/styles/global.css` |
+| Logo y marca | `public/brand/` |
+| Fotos de la finca | `src/assets/fotos/` (sin metadatos EXIF ni GPS) |
+| Imagen de Open Graph | `python scripts/og/render.py` regenera `public/og.png` |
 
-## 👀 Want to learn more?
+## Despliegue
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Cloudflare Pages, conectado a este repositorio:
+
+- Comando de build: `npm run build`
+- Directorio de salida: `dist`
+- Cada push a la rama principal publica una nueva versión.
+
+Antes de publicar con el dominio definitivo, revisa `PENDIENTE_ANTES_DE_PUBLICAR.md`: ahí están los marcadores que quedan en la web (`[TELÉFONO]`, `[DOMICILIO]`, `[NIF]`…), la revisión legal y la activación de la analítica.
+
+## Criterios del proyecto
+
+El brief completo está en `CLAUDE.md`. En resumen:
+
+- **Rendimiento:** Lighthouse en móvil, 95 o más en las cuatro categorías. Cero JavaScript por defecto, y las animaciones solo con `transform` y `opacity`, respetando `prefers-reduced-motion`.
+- **Contenido real:** nada de testimonios, cifras ni logos inventados. Lo que no está confirmado lleva un marcador visible.
+- **Textos:** español de España, con tuteo y lenguaje de agricultor.
+- **Commits:** un cambio por commit, con un mensaje claro.
+
+## Licencia
+
+Repositorio privado. © Roberto Morales Fumero. Todos los derechos reservados.
