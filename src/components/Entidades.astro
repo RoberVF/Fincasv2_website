@@ -1,0 +1,176 @@
+---
+// Para entidades: cooperativas, empresas y administraciones.
+// Registro serio (construcciones impersonales y «su entidad»), sección
+// invertida sobre hueso. Formulario HTML puro hacia Web3Forms, sin JS.
+// En esta sección no se usa brote: sobre hueso no llega al contraste.
+
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY || '[WEB3FORMS_KEY]';
+const redirect = new URL('/gracias', Astro.site).href;
+
+const vias = [
+  {
+    id: 'licencias',
+    nombre: 'Licencias para socios',
+    texto: 'La entidad cubre los planes de sus socios o de los agricultores de su zona.',
+  },
+  {
+    id: 'piloto',
+    nombre: 'Piloto de sensores',
+    texto: 'Probar los módulos IoT en fincas reales antes del lanzamiento.',
+  },
+  {
+    id: 'apoyo',
+    nombre: 'Apoyo al proyecto',
+    texto: 'Patrocinio o subvención del desarrollo.',
+  },
+];
+
+const campo =
+  'campo mt-2 block h-12 w-full rounded-md border border-borde-campo bg-[#f6f3ec] px-3.5 text-[16px] text-suelo';
+const etiqueta = 'block text-[14px] font-medium text-suelo';
+---
+
+<section id="entidades" class="entidades relative bg-hueso py-24 text-suelo sm:py-32 lg:py-40" aria-labelledby="entidades-titulo">
+  <div class="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:px-12">
+    <!-- Presentación y vías de colaboración -->
+    <div class="lg:col-span-5">
+      <p class="font-mono text-[11px] tracking-[0.08em] text-monte uppercase sm:text-[12px]">Para entidades</p>
+      <h2 id="entidades-titulo" class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+        Llevar Fincasv2 a más fincas.
+      </h2>
+      <p class="mt-5 max-w-[40ch] text-[16.5px] text-pizarra sm:text-[17px]">
+        Si su entidad trabaja con agricultores, hay varias formas de colaborar.
+      </p>
+
+      <dl class="mt-10 border-t border-suelo/15">
+        {
+          vias.map((v, i) => (
+            <div class="border-b border-suelo/15 py-5">
+              <dt class="font-mono text-[12px] tracking-[0.06em] uppercase">
+                <span class="text-pizarra">{String(i + 1).padStart(2, '0')}</span> · {v.nombre}
+              </dt>
+              <dd class="mt-1.5 text-[16px] leading-snug text-pizarra">{v.texto}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <!-- Formulario (Web3Forms) -->
+    <div class="lg:col-span-6 lg:col-start-7">
+      <form action="https://api.web3forms.com/submit" method="POST" class="grid gap-5 sm:grid-cols-2 sm:gap-x-4">
+        <input type="hidden" name="access_key" value={accessKey} />
+        <input type="hidden" name="subject" value="Contacto de entidad · Fincasv2" />
+        <input type="hidden" name="from_name" value="Web de Fincasv2" />
+        <input type="hidden" name="redirect" value={redirect} />
+        <!-- Campo trampa contra el spam: invisible para las personas. -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none" tabindex="-1" autocomplete="off" />
+
+        <div>
+          <label for="ent-nombre" class={etiqueta}>Nombre <span aria-hidden="true">*</span></label>
+          <input id="ent-nombre" name="nombre" type="text" required autocomplete="name" class={campo} />
+        </div>
+        <div>
+          <label for="ent-entidad" class={etiqueta}>Entidad <span aria-hidden="true">*</span></label>
+          <input id="ent-entidad" name="entidad" type="text" required autocomplete="organization" class={campo} />
+        </div>
+        <div>
+          <label for="ent-cargo" class={etiqueta}>Cargo</label>
+          <input id="ent-cargo" name="cargo" type="text" autocomplete="organization-title" class={campo} />
+        </div>
+        <div>
+          <label for="ent-email" class={etiqueta}>Email <span aria-hidden="true">*</span></label>
+          <input id="ent-email" name="email" type="email" required autocomplete="email" class={campo} />
+        </div>
+        <div>
+          <label for="ent-telefono" class={etiqueta}>Teléfono</label>
+          <input id="ent-telefono" name="telefono" type="tel" autocomplete="tel" class={campo} />
+        </div>
+        <div>
+          <label for="ent-interes" class={etiqueta}>Interés <span aria-hidden="true">*</span></label>
+          <select id="ent-interes" name="interes" required class:list={[campo, 'appearance-none pr-10']}>
+            <option value="" selected disabled>Elegir una opción</option>
+            {vias.map((v) => <option value={v.nombre}>{v.nombre}</option>)}
+            <option value="Otro">Otro</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label for="ent-mensaje" class={etiqueta}>Mensaje <span aria-hidden="true">*</span></label>
+          <textarea id="ent-mensaje" name="mensaje" required rows="5" class:list={[campo, 'h-auto min-h-32 py-3 leading-relaxed']}></textarea>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="flex min-h-12 cursor-pointer items-start gap-3 py-1 text-[15px] text-suelo">
+            <input type="checkbox" name="privacidad" value="Aceptada" required class="casilla mt-0.5 size-5 shrink-0" />
+            <span>
+              He leído y acepto la <a href="/privacidad" class="underline underline-offset-2">política de privacidad</a>.
+            </span>
+          </label>
+        </div>
+
+        <div class="sm:col-span-2">
+          <button
+            type="submit"
+            class="inline-flex h-13 w-full items-center justify-center rounded-md bg-monte px-8 text-[16px] font-medium text-hueso transition-colors duration-200 hover:bg-suelo sm:w-auto"
+          >
+            Enviar
+          </button>
+
+          <p class="mt-6 max-w-[64ch] text-[13px] leading-relaxed text-pizarra">
+            <strong class="font-medium text-suelo">Protección de datos.</strong> Responsable: [NOMBRE]. Finalidad:
+            responder a su consulta. Destinatarios: Web3Forms, como encargado del tratamiento, para hacer llegar el
+            mensaje. Derechos: acceso, rectificación, supresión y otros, como se explica en la{' '}
+            <a href="/privacidad" class="underline underline-offset-2">política de privacidad</a>.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Sección clara: los controles nativos (casilla, desplegable) en claro. */
+  .entidades {
+    color-scheme: light;
+  }
+
+  /* Foco en monte en toda la sección clara. */
+  .entidades :focus-visible {
+    outline-color: var(--color-monte);
+  }
+
+  .campo:focus-visible {
+    outline: 2px solid var(--color-monte);
+    outline-offset: 2px;
+  }
+
+  /* Error solo después de que la persona haya tocado el campo. */
+  .campo:user-invalid {
+    border-color: var(--color-picon);
+    border-width: 2px;
+  }
+
+  .casilla {
+    accent-color: var(--color-monte);
+  }
+
+  .entidades ::selection {
+    background: var(--color-monte);
+    color: var(--color-hueso);
+  }
+
+  /* Flecha del select (el nativo se oculta con appearance-none). */
+  select.campo {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%230b0d0b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+  }
+
+  select.campo:invalid {
+    color: var(--color-pizarra);
+  }
+
+  select.campo option {
+    color: var(--color-suelo);
+  }
+</style>

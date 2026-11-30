@@ -16,6 +16,10 @@
   --color-monte: #0d3b2c;       /* verde profundo para bloques grandes y degradados */
   --color-picon: #c4652f;       /* acento tierra: solo detalles puntuales o texto grande */
 
+  /* Secciones claras (fondo hueso) */
+  --color-pizarra: #5f655e;     /* texto secundario sobre hueso (4,8:1) */
+  --color-borde-campo: #6b7069; /* borde de campos sobre hueso (4,1:1; mínimo 3:1) */
+
   /* Curvas compartidas por todas las animaciones */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
