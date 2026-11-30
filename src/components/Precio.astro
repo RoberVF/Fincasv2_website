@@ -58,20 +58,26 @@ const reglas = `@supports selector(:has(a)) {${planes
       <div aria-live="polite">
         {planes.map((p) => (
           <div data-plan={p.id} class="plan">
-            <p class="flex items-baseline gap-3">
-              <span class="font-display text-[clamp(4.5rem,2.5rem+8vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
-                {euros(p.precioAnual)}
-              </span>
-              <span class="font-mono text-[15px] text-hueso/80 sm:text-[17px]">
-                /año
-              </span>
-            </p>
-            <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">
-              menos de {euros(mensual(p))} al mes
-            </p>
-            <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">
-              Precios por definir. <em class="italic">Pronto estarán disponibles.</em>
-            </p>
+            {p.precioAnual === null ? (
+              // Sin precio: nunca «0 €». Sin cifra ni equivalente mensual.
+              <p class="font-display text-[clamp(2.25rem,1.4rem+3vw,3.75rem)] leading-[1.02] tracking-[-0.02em]">
+                Precio de lanzamiento <em class="italic">por confirmar</em>
+              </p>
+            ) : (
+              <>
+                <p class="flex items-baseline gap-3">
+                  <span class="font-display text-[clamp(4.5rem,2.5rem+8vw,9.5rem)] leading-[0.9] tracking-[-0.04em]">
+                    {euros(p.precioAnual)}
+                  </span>
+                  <span class="font-mono text-[15px] text-hueso/80 sm:text-[17px]">
+                    /año
+                  </span>
+                </p>
+                <p class="mt-2 text-[16px] text-liquen sm:text-[17px]">
+                  menos de {euros(mensual(p) as number)} al mes
+                </p>
+              </>
+            )}
           </div>
         ))}
       </div>
