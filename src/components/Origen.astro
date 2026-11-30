@@ -1,30 +1,28 @@
 ---
 // Origen: la finca de G. Morales en Vilaflor, 2018.
-import { Picture } from 'astro:assets';
-import fotoFinca from '../assets/fotos/finca-vilaflor-4x5.jpg';
-// Solo hechos de CLAUDE.md: papas y uva, Vilaflor, 2018, versión
-// profesional de aquella app, la sigue usando su familia.
+import { Picture } from "astro:assets";
+import fotoFinca from "../assets/fotos/finca-vilaflor-4x5.jpg";
 
 const story =
-  'En 2018, G. Morales necesitaba llevar la cuenta de sus cultivos de papas y uva en Vilaflor, en el sur de Tenerife. Para eso se hizo una primera app, sencilla y a su medida. Fincasv2 es la versión profesional de aquella herramienta, y en esa finca se sigue usando.';
+  "Todo nació en 2018, a pie de viña en Vilaflor, con una herramienta creada a medida para un único agricultor que llevaba la gestión de su finca de cabeza. Con el tiempo, él mismo lo resumió así: «Al principio no la echas en falta. Cuando te acostumbras, ya no sabes trabajar sin ella.»";
 
-// El párrafo se enciende palabra a palabra con el scroll. Cada palabra
-// recibe su tramo de la línea de tiempo (en % de `cover`): empieza cuando
-// el párrafo ya ha entrado entero por abajo (~18 %) y acaba cuando llega
-// al centro de la pantalla (~50 %).
-const words = story.split(' ');
+const words = story.split(" ");
 const span = (i: number) => {
   const start = 18 + (i / words.length) * 30;
   return `--s:${start.toFixed(1)}%;--e:${(start + 4).toFixed(1)}%`;
 };
 
 const ledger = [
-  { when: '2018', what: 'Primera versión', where: 'Papas y uva · Vilaflor' },
-  { when: 'Hoy', what: 'Fincasv2', where: 'La usa la familia de G. Morales' },
+  { when: "2018", what: "Fincas", where: "Uva · G. Morales" },
+  { when: "Hoy", what: "Fincasv2", where: "Cualquier cultivo · Cualquier agricultor" },
 ];
 ---
 
-<section id="origen" class="relative overflow-hidden py-24 sm:py-32 lg:pt-28 lg:pb-40" aria-labelledby="origen-titulo">
+<section
+  id="origen"
+  class="relative overflow-hidden py-24 sm:py-32 lg:pt-28 lg:pb-40"
+  aria-labelledby="origen-titulo"
+>
   <div class="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0 lg:px-12">
     <!-- Orden en móvil: año, texto, foto. En escritorio, año y foto a la
          izquierda y texto a la derecha ocupando las dos filas. -->
@@ -38,7 +36,9 @@ const ledger = [
     </div>
 
     <div class="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:pt-[clamp(2rem,8vw,9rem)]">
-      <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">Origen</p>
+      <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">
+        Origen
+      </p>
       <h2
         id="origen-titulo"
         class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]"
@@ -47,25 +47,27 @@ const ledger = [
       </h2>
 
       <p class="story mt-8 max-w-[34ch] text-[clamp(1.3rem,1rem+1.1vw,1.85rem)] leading-[1.4] text-hueso sm:mt-10">
-        {
-          words.map((w, i) => (
-            <>
-              <span class="w" style={span(i)}>{w}</span>{' '}
-            </>
-          ))
-        }
+        {words.map((w, i) => (
+          <>
+            <span class="w" style={span(i)}>
+              {w}
+            </span>{" "}
+          </>
+        ))}
       </p>
 
       <dl class="mt-12 border-t border-ceniza sm:mt-16">
-        {
-          ledger.map((row) => (
-            <div class="grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 border-b border-ceniza py-4 sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:py-5">
-              <dt class="font-mono text-[13px] text-brote sm:row-span-1">{row.when}</dt>
-              <dd class="text-[15px] text-hueso">{row.what}</dd>
-              <dd class="col-start-2 text-[14px] text-liquen sm:col-start-auto sm:text-right">{row.where}</dd>
-            </div>
-          ))
-        }
+        {ledger.map((row) => (
+          <div class="grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-1 border-b border-ceniza py-4 sm:grid-cols-[6rem_1fr_auto] sm:items-baseline sm:py-5">
+            <dt class="font-mono text-[13px] text-brote sm:row-span-1">
+              {row.when}
+            </dt>
+            <dd class="text-[15px] text-hueso">{row.what}</dd>
+            <dd class="col-start-2 text-[14px] text-liquen sm:col-start-auto sm:text-right">
+              {row.where}
+            </dd>
+          </div>
+        ))}
       </dl>
     </div>
 
@@ -75,7 +77,7 @@ const ledger = [
       <Picture
         src={fotoFinca}
         alt="Riego por aspersión en una finca de papas de Vilaflor, entre muros de piedra y con el pinar al fondo."
-        formats={['avif', 'webp']}
+        formats={["avif", "webp"]}
         widths={[420, 640, 840]}
         sizes="(min-width: 1024px) 420px, calc(100vw - 40px)"
         quality={40}
@@ -83,7 +85,7 @@ const ledger = [
         class="block aspect-[4/5] h-auto w-full rounded-sm object-cover"
       />
       <figcaption class="mt-3 font-mono text-[11px] tracking-[0.06em] text-liquen uppercase">
-        Vilaflor, Tenerife <span class="text-brote">·</span> papas y uva
+        Vilaflor, Tenerife <span class="text-brote">·</span> uva
       </figcaption>
     </figure>
   </div>
@@ -129,12 +131,20 @@ const ledger = [
   }
 
   @keyframes encender {
-    from { opacity: 0.18; }
-    to { opacity: 1; }
+    from {
+      opacity: 0.18;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes subir {
-    from { transform: translateY(12%); }
-    to { transform: translateY(-12%); }
+    from {
+      transform: translateY(12%);
+    }
+    to {
+      transform: translateY(-12%);
+    }
   }
 </style>
