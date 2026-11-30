@@ -1,36 +1,61 @@
 ---
-// Captura de la app (cuenta demo). Mientras no exista, muestra un hueco
-// visible con lo que debe enseñar.
-//
-// En móvil la captura no se muestra entera: se recorta en 4:3 alrededor de
-// `foco` (la zona útil: una tabla, un gráfico), no por la parte superior.
-// `foco` es un object-position CSS, p. ej. '30% 70%'.
-import { Picture } from 'astro:assets';
+// Captura de la app (cuenta demo) con dirección de arte:
+// - escritorio (≥ 640 px): la tabla completa;
+// - móvil: dos columnas, para que el texto se lea a 350 px de ancho.
+// Los recortes los genera scripts/imagenes/recortar.py a partir de los
+// originales de src/assets/capturas/. Cada uno se sirve en AVIF y WebP.
+// Sin imágenes, muestra un hueco visible con lo que debe enseñar.
+import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   etiqueta: string; // p. ej. 'Riego'
   muestra: string; // qué debe verse en la captura
-  src?: ImageMetadata;
+  escritorio?: ImageMetadata;
+  movil?: ImageMetadata;
   alt?: string;
-  foco?: string;
 }
 
-const { etiqueta, muestra, src, alt = '', foco = '50% 50%' } = Astro.props;
+const { etiqueta, muestra, escritorio, movil, alt = '' } = Astro.props;
+
+const ESCRITORIO = '(min-width: 640px)';
+
+async function fuentes(img: ImageMetadata, anchos: number[], sizes: string) {
+  const validos = anchos.filter((w) => w <= img.width);
+  const formato = async (format: 'avif' | 'webp') => {
+    const versiones = await Promise.all(validos.map((width) => getImage({ src: img, width, format })));
+    return { type: `image/${format}`, srcset: versiones.map((v, i) => `${v.src} ${validos[i]}w`).join(', '), sizes };
+  };
+  return Promise.all([formato('avif'), formato('webp')]);
+}
+
+const conImagen = escritorio && movil;
+const fuentesEscritorio = conImagen ? await fuentes(escritorio, [640, 900, escritorio.width], '(min-width: 1024px) 56vw, 90vw') : [];
+const fuentesMovil = conImagen ? await fuentes(movil, [360, movil.width], 'calc(100vw - 40px)') : [];
+const respaldo = conImagen ? await getImage({ src: movil, width: movil.width, format: 'webp' }) : null;
 ---
 
-<figure class:list={['captura overflow-hidden rounded-md border border-ceniza bg-basalto', !src && 'border-dashed']}>
+<figure class:list={['captura overflow-hidden rounded-md border border-ceniza bg-basalto', !conImagen && 'border-dashed']}>
   {
-    src ? (
-      <Picture
-        src={src}
-        alt={alt}
-        formats={['avif', 'webp']}
-        widths={[480, 760, 1100]}
-        sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 100vw"
-        class="block aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
-        style={`object-position:${foco}`}
-      />
+    conImagen && respaldo ? (
+      <picture>
+        {fuentesEscritorio.map((f) => (
+          <source media={ESCRITORIO} type={f.type} srcset={f.srcset} sizes={f.sizes} width={escritorio.width} height={escritorio.height} />
+        ))}
+        {fuentesMovil.map((f) => (
+          <source type={f.type} srcset={f.srcset} sizes={f.sizes} width={movil.width} height={movil.height} />
+        ))}
+        <img
+          src={respaldo.src}
+          alt={alt}
+          width={movil.width}
+          height={movil.height}
+          loading="lazy"
+          decoding="async"
+          fetchpriority="low"
+          class="block h-auto w-full"
+        />
+      </picture>
     ) : (
       <div class="grid aspect-[4/3] place-items-center p-6 text-center sm:aspect-[16/10]">
         <div>
@@ -41,12 +66,3 @@ const { etiqueta, muestra, src, alt = '', foco = '50% 50%' } = Astro.props;
     )
   }
 </figure>
-
-<style>
-  /* En escritorio la captura se ve completa desde arriba. */
-  @media (min-width: 640px) {
-    .captura :global(img) {
-      object-position: 50% 0% !important;
-    }
-  }
-</style>

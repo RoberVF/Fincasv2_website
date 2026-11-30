@@ -28,10 +28,8 @@ grep -r "dominio.invalid" dist
 
 ## Contenido
 
-- [ ] **`[FOTO FINCA]`** en Origen: foto real de la finca de Vilaflor, hecha con el móvil.
-- [ ] **`[CAPTURA · Fincas]`, `[CAPTURA · Riego]`, `[CAPTURA · Lluvia]`, `[CAPTURA · Tanques]`** en Qué hace: capturas de la cuenta demo, nunca con datos reales de la familia. Para cada una, indicar la zona útil (prop `foco`) para el recorte en móvil.
-- [ ] **Textos de Qué hace** (`src/components/que-hace/QueHace.astro`): revisar que describen lo que la app hace hoy (litros por m² y consulta de lo caído en lluvia, nivel de los tanques, cuándo se riega).
-- [ ] **«Se instala en el móvil como una app»** y **«Web, Android, iOS»** en el schema: la PWA tiene que estar lista cuando se publique la web.
+- [ ] **«Web, Android, iOS»** en el schema (`src/data/schema.ts`): la PWA tiene que estar lista cuando se publique la web.
+- [ ] **Capturas de la app.** Si cambia la interfaz, volver a sacarlas desde la cuenta demo y regenerar los recortes con `python scripts/imagenes/recortar.py` (revisar las cajas de recorte si cambia el tamaño). En la app, la pantalla de tanques sale en inglés («Tanks», «Crear tank»): los recortes la evitan, pero conviene traducirla.
 
 ## Preguntas frecuentes (`src/data/preguntas.ts`)
 
