@@ -1,0 +1,52 @@
+---
+// Captura de la app (cuenta demo). Mientras no exista, muestra un hueco
+// visible con lo que debe enseñar.
+//
+// En móvil la captura no se muestra entera: se recorta en 4:3 alrededor de
+// `foco` (la zona útil: una tabla, un gráfico), no por la parte superior.
+// `foco` es un object-position CSS, p. ej. '30% 70%'.
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  etiqueta: string; // p. ej. 'Riego'
+  muestra: string; // qué debe verse en la captura
+  src?: ImageMetadata;
+  alt?: string;
+  foco?: string;
+}
+
+const { etiqueta, muestra, src, alt = '', foco = '50% 50%' } = Astro.props;
+---
+
+<figure class:list={['captura overflow-hidden rounded-md border border-ceniza bg-basalto', !src && 'border-dashed']}>
+  {
+    src ? (
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif', 'webp']}
+        widths={[480, 760, 1100]}
+        sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 100vw"
+        class="block aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
+        style={`object-position:${foco}`}
+      />
+    ) : (
+      <div class="grid aspect-[4/3] place-items-center p-6 text-center sm:aspect-[16/10]">
+        <div>
+          <p class="font-mono text-[13px] text-hueso">[CAPTURA · {etiqueta}]</p>
+          <p class="mx-auto mt-2 max-w-[30ch] text-[13px] leading-snug text-liquen">{muestra}</p>
+        </div>
+      </div>
+    )
+  }
+</figure>
+
+<style>
+  /* En escritorio la captura se ve completa desde arriba. */
+  @media (min-width: 640px) {
+    .captura :global(img) {
+      object-position: 50% 0% !important;
+    }
+  }
+</style>

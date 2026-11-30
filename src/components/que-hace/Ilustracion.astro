@@ -1,0 +1,195 @@
+---
+// Momentos animados de «Qué hace». Decorativos: sin cifras ni datos.
+// Se animan con el scroll (CSS scroll-driven animations), solo con
+// transform y opacidad. Sin soporte o con reduced-motion se ve el estado
+// final: parcelas dibujadas, suelo regado, lluvia acumulada, depósito lleno.
+
+interface Props {
+  tipo: 'fincas' | 'riego' | 'lluvia' | 'depositos';
+}
+
+const { tipo } = Astro.props;
+
+// Tramo de scroll de cada elemento (en % de `cover` del contenedor).
+const tramo = (i: number, n: number, desde = 22, hasta = 52) => {
+  const s = desde + (i / n) * (hasta - desde);
+  return `--s:${s.toFixed(1)}%;--e:${(s + 8).toFixed(1)}%`;
+};
+
+// Fincas: curvas de nivel y cuatro parcelas.
+const curvas = Array.from({ length: 7 }, (_, i) => {
+  const y = 30 + i * 34;
+  return `M-10 ${y}C80 ${y - 18} 150 ${y + 22} 230 ${y + 4}S350 ${y - 16} 410 ${y + 6}`;
+});
+const parcelas = [
+  { d: 'M48 52L132 40L146 104L60 118Z', x: 92, y: 80, l: 'A' },
+  { d: 'M178 66L262 58L270 126L172 132Z', x: 220, y: 96, l: 'B' },
+  { d: 'M300 44L368 56L360 150L292 138Z', x: 330, y: 98, l: 'C' },
+  { d: 'M84 152L214 160L206 226L70 214Z', x: 142, y: 190, l: 'D' },
+];
+
+// Riego: goteros sobre una tubería y la mancha de humedad bajo cada uno.
+const goteros = Array.from({ length: 8 }, (_, i) => 40 + i * 46);
+
+// Lluvia: 30 días; los días secos no tienen barra. Semilla fija.
+let seed = 2018;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const dias = Array.from({ length: 30 }, (_, i) => {
+  const v = rand();
+  return { x: 22 + i * 12.2, h: v < 0.45 ? 0 : 10 + (v - 0.45) ** 1.6 * 280 };
+}).filter((d) => d.h > 0);
+---
+
+<div class={`ilu ilu-${tipo} rounded-md border border-ceniza bg-basalto/70 p-4 sm:p-5`} aria-hidden="true">
+  {
+    tipo === 'fincas' && (
+      <svg viewBox="0 0 400 260" class="block h-auto w-full">
+        <g fill="none" stroke="#3a433b" stroke-width="1">
+          {curvas.map((d) => <path d={d} />)}
+        </g>
+        {parcelas.map((p, i) => (
+          <g class="a parcela" style={tramo(i, parcelas.length)}>
+            <path d={p.d} fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.5" stroke-linejoin="round" />
+            <text x={p.x} y={p.y} fill="#6ee7b7" class="font-mono" font-size="17" text-anchor="middle">
+              {p.l}
+            </text>
+          </g>
+        ))}
+      </svg>
+    )
+  }
+
+  {
+    tipo === 'riego' && (
+      <svg viewBox="0 0 400 260" class="block h-auto w-full">
+        <path d="M0 214H400" stroke="#5a3a26" stroke-width="1.5" />
+        <path d="M0 226H400M0 240H400" stroke="#3a433b" stroke-width="1" stroke-dasharray="3 7" />
+        {goteros.map((x, i) => (
+          <ellipse class="a mancha" style={tramo(i, goteros.length)} cx={x} cy="214" rx="20" ry="7" fill="#10b981" fill-opacity="0.22" />
+        ))}
+        {goteros.map((x, i) => (
+          <g class="a gota" style={tramo(i, goteros.length)}>
+            <path d={`M${x} 100V196`} stroke="#6ee7b7" stroke-width="1" stroke-dasharray="2 6" />
+            <circle cx={x} cy="198" r="3" fill="#6ee7b7" />
+          </g>
+        ))}
+        <path d="M10 92H390" stroke="#9da39b" stroke-width="5" stroke-linecap="round" />
+        {goteros.map((x) => (
+          <rect x={x - 4} y="88" width="8" height="10" rx="2" fill="#0b0d0b" stroke="#9da39b" stroke-width="1.5" />
+        ))}
+        <circle class="a pulso" cx="10" cy="92" r="4" fill="#10b981" style="--s:20%;--e:56%" />
+      </svg>
+    )
+  }
+
+  {
+    tipo === 'lluvia' && (
+      <svg viewBox="0 0 400 260" class="block h-auto w-full">
+        <path d="M14 226H390" stroke="#3a433b" stroke-width="1" />
+        {Array.from({ length: 6 }, (_, k) => (
+          <path d={`M${22 + k * 61} 226v6`} stroke="#3a433b" stroke-width="1" />
+        ))}
+        <text x="14" y="24" fill="#9da39b" class="font-mono" font-size="16">mm</text>
+        <text x="390" y="250" fill="#9da39b" class="font-mono" font-size="16" text-anchor="end">días</text>
+        {dias.map((d, i) => (
+          <rect class="a barra" style={tramo(i, dias.length)} x={d.x} y={226 - d.h} width="8" height={d.h} rx="1.5" fill="#10b981" />
+        ))}
+      </svg>
+    )
+  }
+
+  {
+    tipo === 'depositos' && (
+      <svg viewBox="0 0 400 260" class="block h-auto w-full">
+        <defs>
+          <clipPath id="interior-deposito">
+            <rect x="122" y="34" width="156" height="194" rx="10" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#interior-deposito)">
+          <g class="a agua" style="--s:18%;--e:56%">
+            <rect x="110" y="70" width="180" height="200" fill="#0d3b2c" />
+            <path d="M110 70C140 64 160 76 200 70S260 64 290 70" fill="none" stroke="#10b981" stroke-width="2" />
+          </g>
+        </g>
+        <rect x="120" y="32" width="160" height="198" rx="12" fill="none" stroke="#9da39b" stroke-width="2" />
+        <path d="M150 230v12M250 230v12M136 242h128" stroke="#9da39b" stroke-width="2" stroke-linecap="round" />
+        <g stroke="#3a433b" stroke-width="1">
+          {Array.from({ length: 9 }, (_, k) => (
+            <path d={`M290 ${40 + k * 23}h${k % 2 ? 6 : 12}`} />
+          ))}
+        </g>
+        <text x="310" y="44" fill="#9da39b" class="font-mono" font-size="16">lleno</text>
+        <text x="310" y="228" fill="#9da39b" class="font-mono" font-size="16">vacío</text>
+      </svg>
+    )
+  }
+</div>
+
+<style>
+  .ilu {
+    view-timeline: --ilu block;
+  }
+
+  .parcela,
+  .mancha {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .barra {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  /* El estado de reposo es el final (sin animación se ve completo). La
+     tubería: el pulso termina al final del tramo. */
+  .pulso {
+    transform: translateX(380px);
+    opacity: 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .parcela { animation: aparecer linear both; }
+      .mancha { animation: humedecer linear both; }
+      .gota { animation: gotear linear both; }
+      .barra { animation: crecer linear both; }
+      .agua { animation: llenar linear both; }
+      .pulso { animation: recorrer linear both; }
+
+      /* timeline y rango en reglas aparte y más específicas: si comparten
+         regla con `animation`, el minificador los funde en un shorthand
+         inválido y el navegador descarta la declaración. */
+      .ilu svg .a {
+        animation-timeline: --ilu;
+        animation-range: cover var(--s) cover var(--e);
+      }
+    }
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; transform: scale(0.88); }
+  }
+
+  @keyframes humedecer {
+    from { opacity: 0; transform: scale(0.2); }
+  }
+
+  @keyframes gotear {
+    from { opacity: 0; transform: translateY(-14px); }
+  }
+
+  @keyframes crecer {
+    from { transform: scaleY(0); }
+  }
+
+  @keyframes llenar {
+    from { transform: translateY(170px); }
+  }
+
+  @keyframes recorrer {
+    from { transform: translateX(0); opacity: 1; }
+    90% { opacity: 1; }
+  }
+</style>

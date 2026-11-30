@@ -1,0 +1,154 @@
+---
+// «Qué hace»: fincas, riego, lluvia y depósitos.
+// Escritorio: índice fijo a la izquierda que resalta el capítulo visible
+// (scroll-driven, sin JS) y capítulos a la derecha.
+// Móvil: fila de enlaces arriba y capítulos apilados (texto, animación,
+// captura recortada por la zona útil).
+//
+// TODO(Roberto): revisar que los textos describen lo que hace la app hoy.
+import Ilustracion from './Ilustracion.astro';
+import Captura from './Captura.astro';
+
+const capitulos = [
+  {
+    id: 'fincas',
+    nombre: 'Fincas',
+    titulo: 'Todas tus fincas, en un sitio.',
+    texto: 'Registra cada finca y ten a mano lo que pasa en ella: los riegos, la lluvia y el agua que tienes.',
+    muestra: 'Lista de fincas de la cuenta demo.',
+  },
+  {
+    id: 'riego',
+    nombre: 'Riego',
+    titulo: 'Cada riego, apuntado.',
+    texto: 'Anota cuándo riegas cada finca. Cuando quieras repasar la temporada, está todo ahí.',
+    muestra: 'Registro de riegos de una finca de la cuenta demo.',
+  },
+  {
+    id: 'lluvia',
+    nombre: 'Lluvia',
+    titulo: 'La lluvia que cae en tu finca.',
+    texto: 'Apunta los litros por metro cuadrado de cada lluvia y consulta lo que ha caído.',
+    muestra: 'Registro de lluvia de la cuenta demo.',
+  },
+  {
+    id: 'depositos',
+    nombre: 'Depósitos',
+    titulo: 'El agua que te queda.',
+    texto: 'Lleva el nivel de tus depósitos y sabe con cuánta agua cuentas antes de regar.',
+    muestra: 'Depósitos de agua de la cuenta demo.',
+  },
+] as const;
+
+const scope = capitulos.map((c) => `--c-${c.id}`).join(', ');
+---
+
+<section id="que-hace" class="relative py-24 sm:py-32 lg:py-40" style={`timeline-scope:${scope}`} aria-labelledby="que-hace-titulo">
+  <div class="mx-auto grid max-w-[1440px] px-5 sm:px-8 lg:grid-cols-12 lg:gap-x-8 lg:px-12">
+    <!-- Cabecera e índice -->
+    <div class="lg:col-span-4">
+      <div class="lg:sticky lg:top-24">
+        <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">Qué hace</p>
+        <h2 id="que-hace-titulo" class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+          Cuatro cosas, <em class="italic">bien apuntadas.</em>
+        </h2>
+        <p class="mt-5 max-w-[36ch] text-[16.5px] text-liquen sm:text-[17px]">
+          Lo que necesitas para saber cómo va la finca, sin más.
+        </p>
+
+        <!-- Móvil: enlaces a cada capítulo -->
+        <ul class="mt-8 flex flex-wrap gap-2 lg:hidden">
+          {
+            capitulos.map((c) => (
+              <li>
+                <a href={`#${c.id}`} class="inline-flex h-10 items-center rounded-full border border-ceniza px-4 text-[14px] text-hueso">
+                  {c.nombre}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <!-- Escritorio: índice que sigue al scroll -->
+        <ol class="mt-14 hidden border-l border-ceniza lg:block">
+          {
+            capitulos.map((c, i) => (
+              <li class="indice relative" style={`--tl:--c-${c.id}`}>
+                <span class="marca absolute top-0 -left-px h-full w-px bg-brote" />
+                <a href={`#${c.id}`} class="texto flex items-baseline gap-4 py-3 pl-6">
+                  <span class="font-mono text-[12px] text-brote">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="font-display text-[28px] leading-none tracking-[-0.02em]">{c.nombre}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <!-- Capítulos -->
+    <div class="mt-16 flex flex-col gap-24 sm:gap-32 lg:col-span-8 lg:col-start-5 lg:mt-0 lg:gap-44 lg:pt-40">
+      {
+        capitulos.map((c, i) => (
+          <article id={c.id} class="capitulo scroll-mt-8" style={`view-timeline-name:--c-${c.id}`} aria-labelledby={`${c.id}-titulo`}>
+            <p class="font-mono text-[12px] tracking-[0.06em] text-liquen uppercase">
+              <span class="text-brote">{String(i + 1).padStart(2, '0')}</span> · {c.nombre}
+            </p>
+            <h3 id={`${c.id}-titulo`} class="mt-3 text-[clamp(1.85rem,1.2rem+2vw,3rem)] leading-[1.05]">
+              {c.titulo}
+            </h3>
+            <p class="mt-4 max-w-[44ch] text-[16.5px] text-liquen sm:text-[17px]">{c.texto}</p>
+
+            <div class="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-5 sm:items-center sm:gap-6">
+              <div class:list={['sm:col-span-2', i % 2 === 1 && 'sm:order-2']}>
+                <Ilustracion tipo={c.id} />
+              </div>
+              <div class="sm:col-span-3">
+                <Captura etiqueta={c.nombre} muestra={c.muestra} />
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .capitulo {
+    view-timeline-axis: block;
+  }
+
+  /* Índice: el capítulo que cruza el centro de la pantalla se resalta.
+     Sin soporte, todos se ven igual (completos). */
+  .marca {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  @supports (animation-timeline: view()) and (timeline-scope: --x) {
+    @media (prefers-reduced-motion: no-preference) {
+      .indice .texto { animation: activo linear both; }
+      .indice .marca { animation: marcar linear both; }
+
+      /* timeline y rango en regla aparte (ver Origen.astro). */
+      li.indice .texto,
+      li.indice .marca {
+        animation-timeline: var(--tl);
+        animation-range: cover 0% cover 100%;
+      }
+    }
+  }
+
+  @keyframes activo {
+    0%, 18% { opacity: 0.4; }
+    26%, 74% { opacity: 1; }
+    82%, 100% { opacity: 0.4; }
+  }
+
+  @keyframes marcar {
+    0%, 18% { transform: scaleY(0); }
+    26%, 74% { transform: scaleY(1); }
+    82%, 100% { transform: scaleY(0); }
+  }
+</style>
