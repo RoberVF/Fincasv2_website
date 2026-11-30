@@ -1,0 +1,73 @@
+---
+// Aviso legal (LSSI-CE, art. 10).
+// TODO(Roberto): completar el domicilio y, antes de publicar, que lo revise
+// alguien con conocimientos legales.
+import Legal from '../layouts/Legal.astro';
+import { site, titular } from '../config/site';
+
+const web = Astro.site?.href.replace(/\/$/, '') ?? '';
+---
+
+<Legal title="Aviso legal" description="Aviso legal de la web de Fincasv2." actualizado="30 de noviembre de 2026">
+  <h2>Datos del titular</h2>
+  <p>
+    En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio
+    electrónico (LSSI-CE), se informa de los datos del titular de esta web:
+  </p>
+  <dl>
+    <dt>Titular</dt>
+    <dd>{titular.nombre}</dd>
+    <dt>NIF</dt>
+    <dd>{titular.nif}</dd>
+    <dt>Domicilio</dt>
+    <dd>{titular.domicilio}</dd>
+    <dt>Email</dt>
+    <dd><a href={`mailto:${titular.email}`}>{titular.email}</a></dd>
+    <dt>Web</dt>
+    <dd>{web}</dd>
+  </dl>
+
+  <h2>Objeto</h2>
+  <p>
+    Esta web da a conocer {site.name}, una aplicación para llevar el control de una explotación agrícola, y ofrece
+    vías para probarla, contratarla y contactar con su titular. El uso de la aplicación se rige por sus propias
+    condiciones [CONDICIONES DE USO DE LA APP].
+  </p>
+
+  <h2>Condiciones de uso</h2>
+  <p>
+    El acceso a esta web es gratuito y no exige registro. Quien la visita se compromete a hacer un uso adecuado de sus
+    contenidos, conforme a la ley, la buena fe y el orden público, y a no emplearlos para actividades ilícitas o que
+    puedan dañar la web o a terceros.
+  </p>
+
+  <h2>Propiedad intelectual e industrial</h2>
+  <p>
+    Los textos, el diseño, el logotipo, la marca {site.name} y el resto de contenidos de esta web son de
+    {' '}{titular.nombre} o se usan con autorización. No se permite su reproducción, distribución o transformación
+    sin autorización expresa, salvo para uso personal y privado.
+  </p>
+
+  <h2>Responsabilidad</h2>
+  <p>
+    Se procura que la información de esta web sea correcta y esté actualizada, pero no se garantiza la ausencia de
+    errores ni la disponibilidad continua de la web. Los precios mostrados son los vigentes en cada momento y pueden
+    cambiar.
+  </p>
+  <p>
+    La web contiene enlaces a servicios de terceros, como WhatsApp o el servicio de formularios Web3Forms. El titular
+    no es responsable de sus contenidos ni de sus políticas, que se rigen por sus propias condiciones.
+  </p>
+
+  <h2>Protección de datos y cookies</h2>
+  <p>
+    El tratamiento de los datos personales se explica en la <a href="/privacidad">política de privacidad</a>. El uso
+    de cookies se explica en la <a href="/cookies">política de cookies</a>.
+  </p>
+
+  <h2>Legislación aplicable</h2>
+  <p>
+    Este aviso legal se rige por la legislación española. Si quien usa la web tiene la condición de consumidor, serán
+    competentes los juzgados y tribunales de su domicilio.
+  </p>
+</Legal>

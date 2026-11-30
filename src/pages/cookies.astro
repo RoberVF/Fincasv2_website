@@ -1,0 +1,34 @@
+---
+// Política de cookies.
+// La web no instala cookies: no hay banner (CLAUDE.md). Si algún día se
+// añade algo que las use, esta página y el banner pasan a ser obligatorios.
+// TODO(Roberto): cuando se active Cloudflare Web Analytics, comprobar que
+// sigue sin instalar cookies.
+import Legal from '../layouts/Legal.astro';
+import { titular } from '../config/site';
+---
+
+<Legal title="Política de cookies" description="Esta web no usa cookies." actualizado="30 de noviembre de 2026">
+  <h2>Esta web no usa cookies</h2>
+  <p>
+    Esta web no instala cookies propias ni de terceros en tu navegador. Por eso no verás ningún aviso pidiendo que
+    las aceptes.
+  </p>
+
+  <h2>Medición de visitas</h2>
+  <p>
+    Para saber cuántas personas visitan la web se usa Cloudflare Web Analytics, que cuenta las visitas de forma
+    agregada, sin cookies y sin identificar a nadie.
+  </p>
+
+  <h2>Servicios externos</h2>
+  <p>
+    Algunos enlaces llevan a servicios de terceros, como WhatsApp. Al entrar en ellos, se aplican sus propias
+    políticas de cookies. El formulario de contacto envía los datos a Web3Forms, sin instalar cookies en esta web.
+  </p>
+
+  <h2>Dudas</h2>
+  <p>
+    Para cualquier consulta, escribe a <a href={`mailto:${titular.email}`}>{titular.email}</a>.
+  </p>
+</Legal>
