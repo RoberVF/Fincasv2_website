@@ -94,7 +94,7 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 ## Pendiente de Roberto
 
 - Dominio: fincasv2.com (Worker de Cloudflare con archivos estáticos).
-- TODO: URL de la app (por ejemplo, app.fincasv2.com), con las rutas de registro y de demo.
+- App: https://app.fincasv2.com (el dominio aún no existe). TODO: rutas de registro y de demo.
 - TODO: capturas de la app sacadas desde la cuenta demo, nunca con datos reales de la familia.
 - TODO: fotos o vídeos reales de la finca hechos con el móvil, si es posible. Valen más que cualquier imagen de stock.
 - TODO: confirmar los precios provisionales de `src/data/planes.ts`, email de contacto y datos para el aviso legal.

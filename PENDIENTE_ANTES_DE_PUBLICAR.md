@@ -12,7 +12,7 @@ grep -rhoE "\[[A-ZÁÉÍÓÚÑ][^]<\"]{2,}\]" dist --include=*.html | sort -u
 ## Datos del titular y dominio
 
 - [ ] **`[NIF]`** y **`[DOMICILIO]`**, en `src/config/site.ts`. Se resolverán al darse de alta. Aparecen en el aviso legal y en la política de privacidad; el domicilio es obligatorio según la LSSI.
-- [ ] **URL de la app y de la demo**, en `src/config/site.ts` (ahora `https://app.fincasv2.es/demo`, provisional). La usan los botones «Probar la demo» del hero, la cabecera, el menú móvil y Precio.
+- [ ] **App y demo.** La app irá en `https://app.fincasv2.com` (en `src/config/site.ts`), pero el dominio aún no existe. Cuando exista, confirmar la ruta de la demo (ahora `/demo`) y reactivar los botones «Probar la demo» del hero, la cabecera, el menú móvil y Precio.
 
 ## Formulario y servicios
 

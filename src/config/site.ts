@@ -23,8 +23,9 @@ export const titular = {
   domicilio: '[DOMICILIO]', // TODO(Roberto): obligatorio en el aviso legal.
 } as const;
 
-// TODO(Roberto): URL real de la app y rutas de demo y registro.
-const APP_URL = 'https://app.fincasv2.es';
+// URL de la app. El dominio aún no existe: existirá cuando salga la app.
+// TODO(Roberto): confirmar las rutas de demo y registro.
+const APP_URL = 'https://app.fincasv2.com';
 
 export const links = {
   demo: `${APP_URL}/demo`,
