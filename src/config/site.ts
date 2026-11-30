@@ -6,6 +6,13 @@ export const site = {
   description:
     'Lleva el registro de tus fincas, el riego, la lluvia y los tanques de agua. Hecha en una finca de Tenerife, para el pequeño y mediano agricultor.',
   locale: 'es_ES',
+  /**
+   * Indexación en buscadores. Mientras sea false, todas las páginas llevan
+   * <meta name="robots" content="noindex">. robots.txt no bloquea nada a
+   * propósito: si Google no pudiera rastrear las páginas, no vería el
+   * noindex. TODO(Roberto): poner a true el día del lanzamiento.
+   */
+  indexable: false,
 } as const;
 
 // Titular de la web (LSSI-CE, art. 10) y responsable del tratamiento (RGPD).
