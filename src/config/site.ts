@@ -24,9 +24,9 @@ export const enlaceWhatsapp = (mensaje: string) =>
   `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
 
 export const nav = [
-  { href: '#que-hace', label: 'Qué hace' },
-  { href: '#hoja-de-ruta', label: 'Hoja de ruta' },
-  { href: '#precio', label: 'Precio' },
-  { href: '#preguntas', label: 'Preguntas' },
-  { href: '#entidades', label: 'Entidades' },
+  { href: '/#que-hace', label: 'Qué hace' },
+  { href: '/#hoja-de-ruta', label: 'Hoja de ruta' },
+  { href: '/#precio', label: 'Precio' },
+  { href: '/#preguntas', label: 'Preguntas' },
+  { href: '/#entidades', label: 'Entidades' },
 ] as const;
