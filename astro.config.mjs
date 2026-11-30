@@ -61,6 +61,12 @@ export default defineConfig({
     },
   ],
 
+  // El CSS (unos 9 KB) va dentro del HTML: sin hojas que bloqueen el
+  // renderizado, el titular (LCP) se pinta antes en móvil.
+  build: {
+    inlineStylesheets: 'always',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },
