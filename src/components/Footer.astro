@@ -1,0 +1,22 @@
+---
+// Pie provisional: se completa en el paso de la sección 8.
+import Logo from './Logo.astro';
+
+const legal = [
+  { href: '/aviso-legal', label: 'Aviso legal' },
+  { href: '/privacidad', label: 'Privacidad' },
+  { href: '/cookies', label: 'Cookies' },
+];
+---
+
+<footer class="border-t border-ceniza">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
+    <span class="flex items-center gap-2.5 text-liquen">
+      <Logo class="h-6 text-brote" />
+      <span class="text-[14px]">Fincasv2 · <span class="font-mono text-[12px]">[EMAIL]</span></span>
+    </span>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2 text-[14px] text-liquen">
+      {legal.map((l) => <li><a href={l.href} class="hover:text-hueso">{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>

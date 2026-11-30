@@ -1,14 +1,58 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
+// Fuentes autoalojadas desde Fontsource, solo el subconjunto latino.
+// Astro genera los @font-face, la precarga y una fuente de respaldo con
+// métricas ajustadas (size-adjust, ascent/descent-override) para que el
+// cambio de fuente no mueva el diseño (CLS ≈ 0).
+const fontsource = (pkg, file) => `./node_modules/@fontsource-variable/${pkg}/files/${file}`;
+
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://fincasv2.es', // TODO(Roberto): confirmar dominio
   integrations: [react()],
 
+  fonts: [
+    {
+      provider: fontProviders.local(),
+      name: 'Fraunces',
+      cssVariable: '--font-fraunces',
+      fallbacks: ['Georgia', 'serif'],
+      options: {
+        variants: [
+          { src: [fontsource('fraunces', 'fraunces-latin-opsz-normal.woff2')], weight: '100 900', style: 'normal' },
+          { src: [fontsource('fraunces', 'fraunces-latin-opsz-italic.woff2')], weight: '100 900', style: 'italic' },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Geist',
+      cssVariable: '--font-geist',
+      fallbacks: ['Arial', 'sans-serif'],
+      options: {
+        variants: [
+          { src: [fontsource('geist', 'geist-latin-wght-normal.woff2')], weight: '100 900', style: 'normal' },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'Geist Mono',
+      cssVariable: '--font-geist-mono',
+      fallbacks: ['Courier New', 'monospace'],
+      options: {
+        variants: [
+          { src: [fontsource('geist-mono', 'geist-mono-latin-wght-normal.woff2')], weight: '100 900', style: 'normal' },
+        ],
+      },
+    },
+  ],
+
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
 });

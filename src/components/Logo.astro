@@ -1,0 +1,13 @@
+---
+// Logo de Fincasv2 (hoja sobre surcos) en línea, con el color del texto.
+import logo from '../../public/brand/fincasv2-logo-currentcolor.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const svg = logo.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+
+<span class:list={['inline-block [&>svg]:block [&>svg]:h-full [&>svg]:w-auto', className]} set:html={svg} />

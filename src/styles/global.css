@@ -1,56 +1,7 @@
 @import "tailwindcss";
 
-/* ── Fuentes autoalojadas (Fontsource) ──────────────────────────────
-   Solo el subconjunto latino de cada familia variable, que cubre el
-   español completo (á é í ó ú ü ñ ¿ ¡ €). Declaradas a mano para no
-   arrastrar los subconjuntos cirílico, griego o vietnamita. */
-@font-face {
-  font-family: "Fraunces Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2")
-    format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Fraunces Variable";
-  font-style: italic;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2")
-    format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Geist Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
-    format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Geist Mono Variable";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
-    format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
-}
+/* Las fuentes (@font-face, precarga y respaldo con métricas ajustadas)
+   las genera Astro desde astro.config.mjs y se insertan con <Font />. */
 
 /* ── Tokens ─────────────────────────────────────────────────────────
    Concepto: tierra + dato. Contrastes medidos sobre `suelo`. */
@@ -65,13 +16,16 @@
   --color-monte: #0d3b2c;       /* verde profundo para bloques grandes y degradados */
   --color-picon: #c4652f;       /* acento tierra: solo detalles puntuales o texto grande */
 
-  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
   /* Curvas compartidas por todas las animaciones */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Familias: apuntan a las variables que crea Astro (incluyen el respaldo). */
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
 }
 
 /* ── Base ───────────────────────────────────────────────────────────
@@ -111,6 +65,19 @@
 
   p {
     text-wrap: pretty;
+  }
+
+  /* Grano: una imagen de ruido de 128 px en mosaico, fija sobre toda la
+     página. Sin filtros SVG en vivo; no se anima. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("../assets/grain.png");
+    background-size: 128px 128px;
+    opacity: 0.045;
   }
 
   ::selection {

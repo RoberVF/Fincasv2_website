@@ -1,0 +1,25 @@
+// Datos del sitio en un solo sitio. Lo marcado con TODO lo completa Roberto.
+
+export const site = {
+  name: 'Fincasv2',
+  title: 'Fincasv2 · Gestión de fincas, riego, lluvia y depósitos',
+  description:
+    'Lleva el registro de tus fincas, el riego, la lluvia y los depósitos de agua. Hecha en una finca de Tenerife, para el pequeño y mediano agricultor.',
+  locale: 'es_ES',
+} as const;
+
+// TODO(Roberto): URL real de la app y rutas de demo y registro.
+const APP_URL = 'https://app.fincasv2.es';
+
+export const links = {
+  demo: `${APP_URL}/demo`,
+  app: APP_URL,
+} as const;
+
+export const nav = [
+  { href: '#que-hace', label: 'Qué hace' },
+  { href: '#hoja-de-ruta', label: 'Hoja de ruta' },
+  { href: '#precio', label: 'Precio' },
+  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#entidades', label: 'Entidades' },
+] as const;
