@@ -45,7 +45,7 @@ grep -r "dominio.invalid" dist
 - [ ] **`[CONDICIONES DE USO DE LA APP]`** en el aviso legal.
 - [ ] **`[CONFIRMAR PLAZO]`** de conservación en la política de privacidad.
 - [ ] **Revisión legal** del aviso legal, la política de privacidad y la de cookies por alguien con conocimientos legales.
-- [ ] **Historial de git.** El NIF real estuvo en el commit `78884ba` antes de sustituirse por `[NIF]`. Si el repositorio va a ser público, tenerlo en cuenta.
+- [ ] Si la base de datos se migra de Supabase a Laravel Cloud, actualizar la región en la política de privacidad.
 
 ## Comprobación final
 
