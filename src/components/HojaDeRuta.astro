@@ -1,0 +1,230 @@
+---
+// Hoja de ruta: lo que hoy se apunta a mano, pronto se apuntará solo.
+// Todo lo que no es «Ahora» es futuro: sin fechas, sin precios y sin
+// fotos de hardware. El verde brote es solo para «Ahora».
+
+type Fase = 'ahora' | 'desarrollo' | 'adelante';
+
+const tramos: { fase: Fase; etiqueta: string; modulos: { nombre: string; frase: string }[] }[] = [
+  {
+    fase: 'ahora',
+    etiqueta: 'Ahora',
+    modulos: [
+      { nombre: 'App · Registro', frase: 'Fincas, riego, lluvia y tanques, apuntados desde el móvil o el ordenador.' },
+      { nombre: 'App · Cuenta demo', frase: 'Con datos de ejemplo, para probarla.' },
+    ],
+  },
+  {
+    fase: 'desarrollo',
+    etiqueta: 'En desarrollo',
+    modulos: [
+      { nombre: 'Sensor · Nivel de tanque', frase: 'El agua que te queda, al momento.' },
+      { nombre: 'Sensor · Pluviómetro conectado', frase: 'La lluvia se registra sola.' },
+      { nombre: 'Sensor · Humedad del suelo', frase: 'Saber cuándo hace falta regar.' },
+      { nombre: 'Red · Propia entre sensores', frase: 'Funciona aunque en la finca no haya cobertura.' },
+    ],
+  },
+  {
+    fase: 'adelante',
+    etiqueta: 'Más adelante',
+    modulos: [{ nombre: 'Módulo · Riego automático', frase: 'En base a parámetros de la tierra y el clima.' }],
+  },
+];
+
+// Malla de sensores: nodos y enlaces (coordenadas en un lienzo 320×96).
+const nodos = [
+  [18, 60], [70, 24], [118, 70], [168, 34], [214, 76], [262, 30], [304, 62],
+] as const;
+const enlaces = [
+  [0, 1], [0, 2], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [3, 5], [4, 5], [4, 6], [5, 6],
+] as const;
+---
+
+<section id="hoja-de-ruta" class="relative py-24 sm:py-32 lg:py-40" aria-labelledby="ruta-titulo">
+  <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+    <!-- Cabecera -->
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-8">
+      <div class="lg:col-span-7">
+        <p class="font-mono text-[11px] tracking-[0.08em] text-brote uppercase sm:text-[12px]">Hoja de ruta</p>
+        <h2 id="ruta-titulo" class="mt-4 text-[clamp(2.25rem,1.2rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">
+          Hoy lo apuntas tú. Pronto se apuntará <em class="italic">solo.</em>
+        </h2>
+      </div>
+      <p class="max-w-[46ch] text-[16.5px] text-liquen sm:text-[17px] lg:col-span-4 lg:col-start-9 lg:self-end">
+        Fincasv2 ya registra lo que pasa en la finca. El siguiente paso son los sensores: módulos que se conectan y
+        empiezan a enviar datos, sin obras ni instalaciones complicadas.
+      </p>
+    </div>
+
+    <!-- Línea de tiempo: vertical en móvil, horizontal en escritorio -->
+    <ol class="ruta mt-16 grid gap-12 sm:mt-20 lg:grid-cols-[1fr_1.55fr_1fr] lg:gap-0">
+      {
+        tramos.map((t) => (
+          <li class:list={['tramo relative pl-9 lg:pt-12 lg:pl-0', `tramo-${t.fase}`]}>
+            <span class="seg absolute top-4 bottom-[-3rem] left-[7px] w-px lg:top-[7px] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto" aria-hidden="true" />
+            <span class="nodo absolute top-0 left-0 size-[15px] rounded-full" aria-hidden="true" />
+
+            <p class="etiqueta font-mono text-[11px] leading-[15px] tracking-[0.08em] uppercase sm:text-[12px] lg:leading-normal">
+              {t.fase === 'desarrollo' ? (
+                <span class="inline-flex rounded-full border border-liquen/50 px-2.5 py-0.5 text-liquen">{t.etiqueta}</span>
+              ) : (
+                t.etiqueta
+              )}
+            </p>
+
+            {t.fase === 'desarrollo' && (
+              <svg class="malla mt-5 block h-auto w-full max-w-[420px]" viewBox="0 0 320 96" aria-hidden="true">
+                <g stroke="#3a433b" stroke-width="1">
+                  {enlaces.map(([a, b]) => (
+                    <line x1={nodos[a][0]} y1={nodos[a][1]} x2={nodos[b][0]} y2={nodos[b][1]} />
+                  ))}
+                </g>
+                {nodos.map(([x, y], i) => (
+                  <circle class="latido" cx={x} cy={y} r="4.5" fill="#0b0d0b" stroke="#9da39b" stroke-width="1.5" style={`--d:${(-i * 0.47).toFixed(2)}s`} />
+                ))}
+              </svg>
+            )}
+
+            <dl class="mt-5 border-t border-ceniza lg:mr-10">
+              {t.modulos.map((m) => (
+                <div class="border-b border-ceniza py-4">
+                  <dt class="nombre font-mono text-[12px] tracking-[0.06em] uppercase">{m.nombre}</dt>
+                  <dd class="frase mt-1.5 text-[15.5px] leading-snug">{m.frase}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- Principio y cierre -->
+    <div class="mt-16 flex flex-col gap-6 border-t border-ceniza pt-8 sm:mt-20 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+      <p class="max-w-[60ch] text-[16.5px] text-liquen sm:text-[17px]">
+        <strong class="font-medium text-hueso">Modular:</strong> eliges los sensores que necesitas, los conectas y aparecen
+        en tu cuenta.
+      </p>
+      <a
+        href="#entidades"
+        class="group inline-flex min-h-12 items-center justify-between gap-4 text-[16px] text-hueso underline decoration-ceniza underline-offset-[6px] transition-colors hover:decoration-hueso sm:text-[17px] lg:shrink-0"
+      >
+        ¿Una entidad interesada en impulsar esta fase? Hablemos
+        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Trazos y nodos por fase ───────────────────────────────────── */
+  .tramo-ahora .seg { background: var(--color-brote); }
+  .tramo-ahora .nodo { background: var(--color-brote); }
+  .tramo-ahora .etiqueta { color: var(--color-brote); }
+  .tramo-ahora .nombre { color: var(--color-hueso); }
+  .tramo-ahora .frase { color: var(--color-hueso); }
+
+  .tramo-desarrollo .seg { --raya: var(--color-liquen); }
+  .tramo-desarrollo .nodo { border: 1.5px solid var(--color-liquen); background: var(--color-suelo); }
+  .tramo-desarrollo .nombre { color: var(--color-liquen); }
+  .tramo-desarrollo .frase { color: var(--color-hueso); }
+
+  .tramo-adelante .seg { --raya: #3a433b; }
+  .tramo-adelante .nodo { border: 1.5px solid #3a433b; background: var(--color-suelo); }
+  .tramo-adelante .etiqueta,
+  .tramo-adelante .nombre,
+  .tramo-adelante .frase { color: var(--color-liquen); }
+
+  /* Trazo discontinuo: degradado repetido (vertical en móvil). */
+  .tramo-desarrollo .seg,
+  .tramo-adelante .seg {
+    background: repeating-linear-gradient(to bottom, var(--raya) 0 5px, transparent 5px 11px);
+  }
+
+  /* El último tramo no se prolonga en móvil. */
+  .tramo:last-child .seg { bottom: 0; }
+
+  /* Dirección del dibujo: de arriba abajo en móvil, de izquierda a derecha en escritorio. */
+  .seg {
+    transform-origin: top;
+    --trazo-0: scaleY(0);
+  }
+
+  @media (min-width: 1024px) {
+    .tramo-desarrollo .seg,
+    .tramo-adelante .seg {
+      background: repeating-linear-gradient(to right, var(--raya) 0 5px, transparent 5px 11px);
+    }
+
+    .seg {
+      transform-origin: left;
+      --trazo-0: scaleX(0);
+    }
+
+    .tramo:last-child .seg { bottom: auto; }
+  }
+
+  /* ── Malla de sensores: latido suave de opacidad ─────────────────── */
+  .latido { opacity: 0.6; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .latido {
+      animation: latido 3.2s ease-in-out var(--d) infinite alternate;
+    }
+  }
+
+  @keyframes latido {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+  }
+
+  /* ── Entrada con el scroll ─────────────────────────────────────────
+     «Ahora» se dibuja; después aparecen los tramos futuros. Sin soporte
+     o con reduced-motion se ve todo en su estado final. */
+  .ruta {
+    view-timeline: --ruta block;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .tramo-ahora .seg { animation: trazo linear both; }
+      .tramo-desarrollo,
+      .tramo-adelante { animation: aparecer linear both; }
+
+      /* timeline y rango en reglas aparte (ver Origen.astro). */
+      li.tramo-ahora span.seg {
+        animation-timeline: --ruta;
+        animation-range: cover 12% cover 32%;
+      }
+
+      /* Móvil: la lista es alta, así que cada tramo futuro aparece al
+         entrar él mismo en pantalla. */
+      li.tramo-desarrollo,
+      li.tramo-adelante {
+        animation-timeline: view();
+        animation-range: entry 10% entry 90%;
+      }
+
+      /* Escritorio: los tres tramos están en la misma fila; primero se
+         dibuja «Ahora» y después aparecen los demás. */
+      @media (min-width: 1024px) {
+        li.tramo-desarrollo {
+          animation-timeline: --ruta;
+          animation-range: cover 26% cover 38%;
+        }
+
+        li.tramo-adelante {
+          animation-timeline: --ruta;
+          animation-range: cover 34% cover 46%;
+        }
+      }
+    }
+  }
+
+  @keyframes trazo {
+    from { transform: var(--trazo-0); }
+  }
+
+  @keyframes aparecer {
+    from { opacity: 0; }
+  }
+</style>
