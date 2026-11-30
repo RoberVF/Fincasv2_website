@@ -11,7 +11,7 @@ export const site = {
 // Titular de la web (LSSI-CE, art. 10) y responsable del tratamiento (RGPD).
 export const titular = {
   nombre: 'Roberto Morales Fumero',
-  nif: '[NIF]',
+  nif: '[NIF]', // TODO(Roberto): se resolverá al darse de alta.
   email: 'robertomoralesfumero@gmail.com',
   domicilio: '[DOMICILIO]', // TODO(Roberto): obligatorio en el aviso legal.
 } as const;
