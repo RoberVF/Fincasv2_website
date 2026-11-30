@@ -8,7 +8,8 @@ Las líneas con `TODO` las tiene que completar Roberto. Mientras falten, usa mar
 
 - Fincasv2 sirve para llevar el control de una explotación agrícola: registro de fincas, riego, lluvia y tanques de agua.
 - Pensada para el pequeño y mediano agricultor, empezando por Canarias.
-- Pago anual. Se puede probar con una cuenta demo que ya trae datos de ejemplo. No hay plan gratuito con funciones recortadas.
+- Pago anual, en tres planes que solo se diferencian por el número de fincas (hasta 3, hasta 8 y sin límite). Todos incluyen todas las funciones. Se puede probar con una cuenta demo que ya trae datos de ejemplo. No hay plan gratuito con funciones recortadas.
+- Los precios viven en `src/data/planes.ts` (provisionales). No los escribas en ningún otro sitio.
 - Próximamente: módulos IoT modulares y plug and play (sensores). Preséntalo como hoja de ruta, nunca como algo que ya está disponible.
 - Origen: en 2018 Roberto le hizo a su padre una primera app para llevar la cuenta de sus cultivos de papas y uva en Vilaflor (Tenerife). Fincasv2 es la versión profesional de aquella herramienta y hoy la usa su familia. Es una herramienta nacida en una finca real, y esa es la mayor diferencia frente a la competencia. TODO: confirmar si se puede contar en la web y con cuánto detalle.
 
@@ -71,7 +72,7 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 3. **Qué hace**: fincas, riego, lluvia y tanques, cada uno con un momento real de la interfaz y no con un icono. Por ejemplo, un tanque que se llena al hacer scroll o un pluviómetro que acumula lluvia.
 4. **Hoja de ruta**: los módulos IoT, presentados como lo que viene.
 5. **Para entidades**: un bloque dirigido a empresas y cooperativas que quieran apoyar el proyecto, con formulario de contacto.
-6. **Precio**: un solo plan anual y la demo. TODO: precio.
+6. **Precio**: los tres planes anuales y la demo.
 7. **Preguntas frecuentes**: pocas y reales (datos, seguridad, qué pasa si dejo de pagar…). TODO: revisar las respuestas.
 8. **Pie**: contacto, aviso legal, privacidad y cookies. Son obligatorios en España: LSSI y RGPD.
 
@@ -95,7 +96,7 @@ Tipografía, autoalojada con Fontsource y solo con los pesos y subconjuntos que 
 - TODO: dominio (por ejemplo, fincasv2.es) y URL de la app (por ejemplo, app.fincasv2.es), con las rutas de registro y de demo.
 - TODO: capturas de la app sacadas desde la cuenta demo, nunca con datos reales de la familia.
 - TODO: fotos o vídeos reales de la finca hechos con el móvil, si es posible. Valen más que cualquier imagen de stock.
-- TODO: precio anual, email de contacto y datos para el aviso legal.
+- TODO: confirmar los precios provisionales de `src/data/planes.ts`, email de contacto y datos para el aviso legal.
 
 ## Forma de trabajar
 
