@@ -30,10 +30,13 @@ export default defineConfig({
       name: 'Fraunces',
       cssVariable: '--font-fraunces',
       fallbacks: ['Georgia', 'serif'],
+      // Fraunces fijada en peso 400 (el único que se usa) con el eje óptico:
+      // la mitad de peso para el titular. Se genera con
+      // python scripts/fuentes/instanciar.py.
       options: {
         variants: [
-          { src: [fontsource('fraunces', 'fraunces-latin-opsz-normal.woff2')], weight: '100 900', style: 'normal' },
-          { src: [fontsource('fraunces', 'fraunces-latin-opsz-italic.woff2')], weight: '100 900', style: 'italic' },
+          { src: ['./src/assets/fonts/fraunces-latin-400-opsz-normal.woff2'], weight: '400', style: 'normal' },
+          { src: ['./src/assets/fonts/fraunces-latin-400-opsz-italic.woff2'], weight: '400', style: 'italic' },
         ],
       },
     },

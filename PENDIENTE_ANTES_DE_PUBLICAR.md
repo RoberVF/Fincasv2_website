@@ -47,5 +47,5 @@ grep -r "dominio.invalid" dist
 
 ## Comprobación final
 
-- [ ] Volver a pasar Lighthouse en móvil sobre la web desplegada (objetivo: 95 o más en las cuatro categorías, LCP < 2,5 s, CLS ≈ 0). En local, con el CSS dentro del HTML: rendimiento 98, el resto 100, LCP 2,4 s y CLS 0.
+- [ ] Volver a pasar Lighthouse en móvil sobre la web desplegada (objetivo: 95 o más en las cuatro categorías, LCP < 2,5 s, CLS ≈ 0). En local (CSS dentro del HTML, Fraunces fijada en peso 400, imágenes integradas): rendimiento 99, el resto 100, LCP 2,1 s y CLS 0.
 - [ ] Probar el enlace compartido por WhatsApp para ver la imagen Open Graph (`public/og.png`; se regenera con `python scripts/og/render.py`).
