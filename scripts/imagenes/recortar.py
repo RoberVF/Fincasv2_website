@@ -1,26 +1,25 @@
-"""Recorta las capturas de la app y la foto de la finca para la web.
+"""Recorta las capturas de la app para la web.
+
+Las fotos de la finca se preparan con scripts/imagenes/fotos.mjs.
 
 Uso (desde la raíz del proyecto):  python scripts/imagenes/recortar.py
 
 Los originales no se tocan:
   src/assets/capturas/{fincas,riego,lluvia,tanques}.png
-  src/assets/fotos/finca-vilaflor.jpg
 
 Genera:
   src/assets/capturas/recortes/<nombre>-escritorio.png  la tabla (cabecera y filas)
   src/assets/capturas/recortes/<nombre>-movil.png       las dos columnas más útiles
-  src/assets/fotos/finca-vilaflor-4x5.jpg               recorte 4:5, suavizado leve, sin metadatos
 
 Coordenadas en píxeles de los originales (izquierda, arriba, derecha, abajo).
 Si se cambian las capturas, revisar estas cajas.
 """
 from pathlib import Path
 
-from PIL import Image, ImageFilter
+from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[2]
 CAPTURAS = RAIZ / "src" / "assets" / "capturas"
-FOTOS = RAIZ / "src" / "assets" / "fotos"
 SALIDA = CAPTURAS / "recortes"
 
 # Escritorio: solo la tabla, sin migas, título, buscador ni columna «Editar»
@@ -45,10 +44,6 @@ RECORTES = {
     },
 }
 
-# Foto: 1152×2048 (9:16) → 4:5. Se quita casi todo el cielo y se conserva
-# el pinar, el chorro del aspersor, la finca y el muro del primer plano.
-FOTO_ANCHO, FOTO_ALTO = 1152, 1440
-FOTO_ARRIBA = 560
 
 SALIDA.mkdir(parents=True, exist_ok=True)
 
@@ -58,14 +53,3 @@ for nombre, cajas in RECORTES.items():
         destino = SALIDA / f"{nombre}-{variante}.png"
         original.crop(caja).save(destino, optimize=True)
         print(destino.relative_to(RAIZ), original.crop(caja).size)
-
-foto = Image.open(FOTOS / "finca-vilaflor.jpg").convert("RGB")
-recorte = foto.crop((0, FOTO_ARRIBA, FOTO_ANCHO, FOTO_ARRIBA + FOTO_ALTO))
-# Suavizado leve: el agua pulverizada es casi ruido y no se comprime. Con
-# esto la versión de 840 px pasa de unos 130 KB a unos 50 KB en AVIF, sin
-# diferencia visible al tamaño en que se muestra.
-recorte = recorte.filter(ImageFilter.GaussianBlur(radius=1.1))
-# Sin exif=…: Pillow no copia metadatos (ni GPS) al guardar.
-destino = FOTOS / "finca-vilaflor-4x5.jpg"
-recorte.save(destino, quality=90, optimize=True, progressive=True)
-print(destino.relative_to(RAIZ), recorte.size)
