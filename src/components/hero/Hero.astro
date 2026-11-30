@@ -4,14 +4,6 @@ import { links } from '../../config/site';
 
 const { earth, data, bars, grid } = buildField();
 const viewBox = `0 0 ${VIEW_W} ${VIEW_H}`;
-
-// TODO(Roberto): «Se instala en el móvil» presupone la PWA. Comprobar que
-// ya funciona antes de publicar la web.
-const facts = [
-  { icon: 'demo', text: 'Cuenta demo con datos de ejemplo' },
-  { icon: 'island', text: 'Hecha en Canarias' },
-  { icon: 'phone', text: 'Se instala en el móvil como una app' },
-] as const;
 ---
 
 <section class="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden" aria-labelledby="hero-titulo">
@@ -90,7 +82,7 @@ const facts = [
       </em>
     </h1>
 
-    <div class="mt-6 flex flex-col gap-6 sm:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+    <div class="mt-6 flex flex-col gap-6 pb-[max(3rem,env(safe-area-inset-bottom))] sm:mt-8 sm:pb-16 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:pb-20">
       <p class="rise max-w-[46ch] text-[16.5px] leading-[1.55] text-liquen sm:text-[18px]" style="--d:0.45s">
         Lleva el registro de tus fincas, el riego, la lluvia y los depósitos de agua. Hecha en una finca de
         Tenerife, para agricultores como tú.
@@ -111,24 +103,6 @@ const facts = [
         </a>
       </div>
     </div>
-
-    <ul class="mt-10 flex flex-col gap-3 border-t border-ceniza py-5 sm:mt-14 sm:flex-row sm:gap-0 sm:py-6 sm:pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      {
-        facts.map((f, i) => (
-          <li
-            class="rise flex items-center gap-3 text-[14px] text-hueso/85 sm:flex-1 sm:px-6 sm:first:pl-0 sm:[&+li]:border-l sm:[&+li]:border-ceniza"
-            style={`--d:${0.8 + i * 0.12}s`}
-          >
-            <svg class="size-5 shrink-0 text-brote" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-              {f.icon === 'demo' && <><rect x="3" y="3.5" width="14" height="13" rx="1.5" /><path d="M3 7.5h14M8 7.5v9M11 10.5h3.5M11 13.5h2" /></>}
-              {f.icon === 'island' && <path d="M1.5 15.5h17M3.5 15.5l5-8 1.6 2 1.4-2.5 5 8.5M8.5 7.5l1.6 2" />}
-              {f.icon === 'phone' && <><rect x="5.5" y="2" width="9" height="16" rx="2" /><path d="M8.5 15h3" /></>}
-            </svg>
-            {f.text}
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
 
